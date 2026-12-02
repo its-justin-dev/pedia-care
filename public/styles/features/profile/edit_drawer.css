@@ -1,0 +1,214 @@
+
+.profile-drawer-form {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.profile-drawer-body {
+    padding: 24px;
+    flex: 1 1 auto;
+}
+
+.profile-form-intro {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0 0 24px 0;
+    line-height: 1.5;
+}
+
+.profile-form-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-form-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-form-section-heading span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #e0f2fe;
+    color: #0284c7;
+    border-radius: 8px;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.profile-form-section-heading h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.profile-form-section-heading p {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px 18px;
+}
+
+.profile-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-form-field span {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.profile-form-field input,
+.profile-form-field select,
+.profile-form-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #ffffff;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.profile-form-field input:focus,
+.profile-form-field select:focus,
+.profile-form-field textarea:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.profile-form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.usr-req {
+    color: #ef4444;
+    font-weight: 500;
+    font-size: 0.775rem;
+}
+
+.reg-opt {
+    color: #94a3b8;
+    font-weight: 400;
+    font-size: 0.775rem;
+}
+
+.profile-photo-manager {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.profile-photo-preview-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profile-photo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo-placeholder {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.profile-photo-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.profile-photo-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    width: fit-content;
+    transition: background 0.15s ease;
+}
+
+.profile-photo-upload-btn:hover {
+    background: #e2e8f0;
+}
+
+.profile-photo-upload-btn input[type="file"] {
+    display: none;
+}
+
+.profile-photo-help {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.profile-photo-filename {
+    font-size: 0.75rem;
+    color: #0284c7;
+    font-weight: 500;
+}
+
+.profile-photo-error {
+    font-size: 0.75rem;
+    color: #ef4444;
+    margin: 2px 0 0 0;
+}
+
+.profile-drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}

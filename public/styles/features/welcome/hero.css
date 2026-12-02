@@ -1,0 +1,246 @@
+.hero-section {
+    padding: 60px 0 72px 0;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-title {
+    font-size: clamp(28px, 4.2vw, 32px);
+    font-weight: 700;
+    line-height: 1.18;
+    color: #0f172a;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px 0;
+}
+
+.hero-title span {
+    color: #0284c7;
+}
+
+.hero-desc {
+    font-size: var(--fs-body);
+    font-weight: var(--fw-body);
+    color: #475569;
+    line-height: 1.65;
+    margin: 0 0 32px 0;
+    max-width: 560px;
+}
+
+.hero-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.ribbon-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    font-size: var(--fs-caption);
+    color: #475569;
+}
+
+.ribbon-cell i {
+    color: #0284c7;
+    font-size: var(--fs-small);
+    flex-shrink: 0;
+}
+
+.ribbon-cell strong {
+    color: #0f172a;
+}
+
+.hero-card-widget {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.07);
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.hero-card-widget:hover {
+    border-color: #bae6fd;
+    transform: translateY(-2px);
+}
+
+.widget-top-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 12px;
+}
+
+.widget-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.widget-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-body);
+}
+
+.widget-clinic-info h4 {
+    margin: 0;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.widget-clinic-info span {
+    font-size: calc(12px * var(--fs-scale));
+    color: #0284c7;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.widget-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: calc(12px * var(--fs-scale));
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.widget-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.widget-stat-mini {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.stat-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-circle-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f0f9ff;
+    color: #0284c7;
+    border: 1px solid #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-small);
+    flex-shrink: 0;
+}
+
+.stat-title {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.stat-val {
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    color: #0284c7;
+}
+
+.widget-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.widget-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fs-caption);
+    color: #475569;
+}
+
+.widget-check-item i {
+    color: #0284c7;
+    font-size: var(--fs-body);
+    flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+    .hero-section {
+        padding: 44px 0 54px 0;
+    }
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .hero-desc {
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-section {
+        padding: 32px 0 40px 0;
+    }
+    .hero-ribbon {
+        padding: 8px;
+        gap: 8px;
+    }
+    .ribbon-cell {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: calc(12px * var(--fs-scale));
+    }
+    .widget-body {
+        padding: 16px;
+        gap: 12px;
+    }
+}

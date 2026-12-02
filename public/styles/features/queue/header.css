@@ -1,0 +1,31 @@
+
+.usr-page-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.usr-header-title {
+    margin: 0;
+    color: #0f172a;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.usr-header-desc {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.pat-appt-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

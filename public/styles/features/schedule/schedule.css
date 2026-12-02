@@ -1,0 +1,191 @@
+#bkCalendar {
+    --fc-border-color: var(--border-color, #e2e8f0);
+    --fc-today-bg-color: transparent;
+    font-size: 12px;
+}
+
+#bkCalendar .fc-toolbar.fc-header-toolbar { margin-bottom: 10px; }
+#bkCalendar .fc-toolbar-title { font-size: 13px; font-weight: 800; color: var(--text-main); }
+#bkCalendar .fc-button {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    padding: 3px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+#bkCalendar .fc-button:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+#bkCalendar .fc-button-active, #bkCalendar .fc-button:active { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; box-shadow: none !important; }
+#bkCalendar .fc-col-header-cell-cushion { padding: 5px 2px; font-size: var(--fs-micro); text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
+#bkCalendar .fc-daygrid-day { cursor: pointer; transition: background 0.15s ease; }
+#bkCalendar .fc-daygrid-day-frame { min-height: 50px; }
+#bkCalendar .fc-daygrid-day-number { padding: 3px 5px; font-size: 12px; font-weight: 500; }
+#bkCalendar .fc-daygrid-day-events { margin: 0 2px 2px; min-height: 0; }
+#bkCalendar .fc-daygrid-day.bk-cell-closed,
+#bkCalendar .fc-daygrid-day.bk-cell-full { cursor: not-allowed; }
+#bkCalendar .fc-daygrid-day.bk-cell-closed .fc-daygrid-day-number { color: #cbd5e1; }
+#bkCalendar .fc-daygrid-day.bk-cell-open    { background: #e0f2fe; }
+#bkCalendar .fc-daygrid-day.bk-cell-limited { background: #fffbeb; }
+#bkCalendar .fc-daygrid-day.bk-cell-full    { background: #fef2f2; }
+#bkCalendar .fc-daygrid-day.bk-cell-open:hover,
+#bkCalendar .fc-daygrid-day.bk-cell-limited:hover { background: #e0f2fe; }
+#bkCalendar .fc-daygrid-day.bk-cell-selected {
+    background: var(--primary) !important;
+    background-color: var(--primary) !important;
+    box-shadow: inset 0 0 0 2px var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+#bkCalendar .fc-daygrid-day.bk-cell-selected .fc-daygrid-day-top {
+    background: transparent !important;
+}
+#bkCalendar .fc-daygrid-day.bk-cell-selected .fc-daygrid-day-frame {
+    background: transparent !important;
+}
+#bkCalendar .fc-daygrid-day.bk-cell-selected .fc-daygrid-day-number {
+    color: white !important;
+    font-weight: 700;
+}
+#bkCalendar .fc-daygrid-day.bk-cell-selected .fc-event {
+    background: rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+}
+#bkCalendar .fc-day-today .fc-daygrid-day-number {
+    font-weight: 800;
+    text-decoration: underline;
+    color: var(--primary);
+}
+#bkCalendar .fc-event {
+    border: none;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    padding: 0 4px;
+    line-height: 1.5;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+#bkCalendar .bk-ev-open    { background: transparent; color: #0369a1; }
+#bkCalendar .bk-ev-limited { background: transparent; color: #92400e; }
+#bkCalendar .bk-ev-full    { background: transparent; color: #b91c1c; cursor: not-allowed; }
+#bkCalendar .fc-event .fc-event-title,
+#bkCalendar .fc-event .fc-event-main { color: inherit; }
+#bkCalendar .bk-bg-closed { background: #f1f5f9; opacity: 1; }
+
+#bkCalendar .fc-daygrid-day.bk-cell-closed.is-future { cursor: pointer; }
+#bkCalendar .fc-daygrid-day.bk-cell-closed.is-future:hover { background: #f8fafc; }
+
+.bk-slot-with-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+.bk-slot-with-actions .bk-slot-btn {
+    flex: 1;
+    min-width: 0;
+    width: auto !important;
+}
+.bk-slot-with-actions .staff-appointment-row-actions {
+    flex-shrink: 0;
+}
+.bk-ampm-grid .bk-slot-with-actions {
+    flex-wrap: nowrap;
+}
+@media (max-width: 480px) {
+    .bk-slot-with-actions {
+        flex-wrap: wrap;
+    }
+    .bk-slot-with-actions .staff-appointment-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* ID-scoped, so this is the rule that actually sizes the prev/next controls; it has to reach the
+       44px touch floor on its own because a class-level override in global.css cannot beat it. */
+    #bkCalendar .fc-prev-button,
+    #bkCalendar .fc-next-button {
+        min-width: var(--tap-min, 44px);
+        min-height: var(--tap-min, 44px);
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #bkCalendar .fc-toolbar-title { font-size: 14px; }
+    #bkCalendar .fc-daygrid-day-frame { min-height: 62px; }
+    /* FullCalendar sizes these anchors to their text, which leaves a ~22px target in a ~50px cell;
+       making them blocks lets the whole day cell and column header become the tap target. */
+    #bkCalendar .fc-daygrid-day-number { display: block; padding: 12px 8px; font-size: 13px; }
+    #bkCalendar .fc-col-header-cell-cushion { display: block; text-align: center; padding: 13px 2px; font-size: var(--fs-tiny); }
+    #bkCalendar .fc-daygrid-event { min-height: 24px; }
+}
+
+.bk-slot-remove {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bk-slot-remove:hover {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.bk-slot-remove:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.24);
+    outline-offset: 2px;
+}
+
+.bk-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 32px 16px;
+    text-align: center;
+}
+
+.bk-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #94a3b8;
+    font-size: 20px;
+}
+
+.bk-empty-text {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+    max-width: 200px;
+    line-height: 1.5;
+}

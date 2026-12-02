@@ -1,0 +1,117 @@
+#addUserDrawer .pc-drawer-content {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+#addUserDrawer .pc-drawer-content form {
+    margin: 0;
+}
+
+#addUserDrawer .pc-drawer-content .reg-card:last-child {
+    margin-bottom: 0;
+}
+
+#patientDetailsDrawer .patient-details-content {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+#patientDetailsDrawer .patient-details-record {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#patientDetailsDrawer .patient-details-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#patientDetailsDrawer .patient-details-portrait {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #f0f9ff;
+    color: #0284c7;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#patientDetailsDrawer .patient-details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#patientDetailsDrawer .patient-details-info strong {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#patientDetailsDrawer .patient-details-info span {
+    font-size: 14px;
+    color: #64748b;
+}
+
+#patientDetailsDrawer .patient-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#patientDetailsDrawer .patient-details-section h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+#patientDetailsDrawer .patient-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+#patientDetailsDrawer .patient-details-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#patientDetailsDrawer .patient-details-field span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+#patientDetailsDrawer .patient-details-field strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+#patientDetailsDrawer .patient-details-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px;
+    color: #94a3b8;
+}

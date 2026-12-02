@@ -1,0 +1,752 @@
+.staff-appointment-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.staff-appointment-header-actions .usr-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+.staff-walkin-drawer {
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-walkin-drawer .pc-drawer-header {
+    flex: 0 0 auto;
+}
+
+.staff-walkin-drawer-heading {
+    min-width: 0;
+}
+
+.staff-walkin-drawer-subtitle {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 0.8125rem;
+}
+
+.staff-walkin-form {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.staff-walkin-form .bk-body {
+    overscroll-behavior: contain;
+}
+
+.staff-appointment-edit-drawer {
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-appointment-edit-form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.staff-appointment-edit-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+.staff-appointment-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.staff-appointment-edit-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+    color: #334155;
+    font-size: 0.8125rem;
+    font-weight: 650;
+}
+
+.staff-appointment-edit-field > span {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.staff-appointment-edit-field small,
+.staff-appointment-edit-note {
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 450;
+}
+
+.staff-appointment-edit-wide {
+    grid-column: 1 / -1;
+}
+
+.staff-appointment-edit-note:empty {
+    display: none;
+}
+
+.staff-appointment-edit-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.staff-appointment-edit-preview > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 12px;
+    border: 1px solid #dbe5e8;
+    border-radius: 6px;
+    background: #f7faf9;
+}
+
+.staff-appointment-edit-preview span {
+    color: #64748b;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.staff-appointment-edit-preview strong {
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.staff-walkin-step[hidden] {
+    display: none !important;
+}
+
+.staff-walkin-stepper .reg-stepper-item {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+}
+
+.staff-walkin-stepper .reg-stepper-line {
+    margin: 13px 12px 0;
+}
+
+.staff-walkin-registration-card {
+    margin: 0 0 14px;
+    box-shadow: none;
+}
+
+.staff-walkin-registration-card:last-child {
+    margin-bottom: 0;
+}
+
+.staff-walkin-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.staff-walkin-file-input:focus-visible + * {
+    outline: 2px solid #0284c7;
+    outline-offset: 3px;
+}
+
+.staff-walkin-error,
+.staff-walkin-inline-error {
+    color: #b91c1c;
+}
+
+.staff-walkin-inline-error {
+    margin: 12px 0 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.staff-walkin-inline-error[hidden] {
+    display: none;
+}
+
+.staff-walkin-review-patient {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 14px;
+}
+
+.staff-walkin-review-patient > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.staff-walkin-review-patient span {
+    color: #64748b;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.staff-walkin-review-patient strong {
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.staff-walkin-review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.staff-walkin-vitals-review-card {
+    grid-column: 1 / -1;
+}
+
+.staff-walkin-review-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.staff-walkin-queue-preview {
+    border-color: #a7d8cc;
+    background: linear-gradient(180deg, #f3fbf8 0%, #ffffff 100%);
+}
+
+.staff-walkin-queue-preview .bk-summary-icon {
+    background: #d9f1e9;
+    color: #16705a;
+}
+
+.staff-walkin-review-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+}
+
+.staff-walkin-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.staff-walkin-card-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.95rem;
+}
+
+.staff-walkin-review-card-title {
+    margin: 0;
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.staff-walkin-review-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.staff-walkin-review-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.staff-walkin-review-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.staff-walkin-review-inline-item {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.staff-walkin-review-inline-item span {
+    min-width: 56px;
+}
+
+.staff-walkin-review-list span {
+    color: #64748b;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.staff-walkin-review-list strong {
+    color: #0f172a;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.ph-national-id {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 2.25px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: none;
+}
+
+.ph-id-header {
+    background-color: #e0f2fe;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.ph-id-header::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3.5px;
+    background-color: #0284c7;
+    border-radius: 0 4px 4px 0;
+}
+
+.ph-id-logo {
+    width: 42px;
+    height: 42px;
+    background: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0284c7;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.ph-id-header-text {
+    flex: 1;
+}
+
+.ph-id-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0369a1;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.ph-id-subtitle {
+    font-size: var(--fs-tiny);
+    font-weight: 500;
+    color: #0369a1;
+    opacity: 0.8;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.ph-id-flag {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 32px;
+    height: 20px;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.ph-flag-stripe {
+    flex: 1;
+}
+
+.ph-flag-blue {
+    background: #0038a8;
+}
+
+.ph-flag-red {
+    background: #ce1126;
+}
+
+.ph-id-body {
+    display: flex;
+    gap: 18px;
+    padding: 18px;
+    background: #ffffff;
+}
+
+.ph-id-photo-section {
+    flex-shrink: 0;
+}
+
+.ph-id-photo,
+.ph-id-photo-placeholder {
+    width: 140px;
+    height: 170px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 3px solid #e2e8f0;
+}
+
+.ph-id-photo[hidden],
+.ph-id-photo-placeholder[hidden],
+.reg-avatar-img[hidden],
+.reg-avatar-placeholder[hidden] {
+    display: none !important;
+}
+
+.ph-id-photo-placeholder {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 56px;
+}
+
+.ph-id-info-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ph-id-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ph-id-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.ph-id-label {
+    font-size: var(--fs-nano);
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    line-height: 1.2;
+}
+
+.ph-id-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.ph-id-value-primary {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0284c7;
+    letter-spacing: 1px;
+}
+
+.ph-id-value-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ph-id-value-address {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ph-id-value-guardian {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.4;
+}
+
+.ph-id-footer {
+    background: #ffffff;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-top: 1px solid #cbd5e1;
+}
+
+.ph-id-footer i {
+    color: #0284c7;
+    font-size: 14px;
+}
+
+.ph-id-footer span {
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.staff-walkin-footer {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+    .staff-appointment-edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-appointment-edit-wide {
+        grid-column: auto;
+    }
+
+    .staff-appointment-edit-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-walkin-review-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .staff-walkin-review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ph-id-body {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ph-id-info-section {
+        width: 100%;
+    }
+}
+
+.staff-walkin-footer .bk-footer-actions {
+    flex-wrap: wrap;
+}
+
+.staff-walkin-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+@media (max-width: 640px) {
+    .staff-appointment-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .staff-walkin-review-patient {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-walkin-drawer .pc-drawer-header {
+        align-items: center;
+    }
+
+    .staff-walkin-drawer-subtitle {
+        max-width: 34ch;
+    }
+}
+
+@media (max-width: 380px) {
+    .staff-walkin-review-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bk-type.is-disabled {
+    opacity: 0.55 !important;
+    cursor: not-allowed !important;
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    border-style: dashed !important;
+    user-select: none !important;
+    filter: grayscale(40%);
+}
+
+.bk-type.is-disabled * {
+    cursor: not-allowed !important;
+}
+
+.bk-type.is-disabled:hover,
+.bk-type.is-disabled:focus-within {
+    border-color: #cbd5e1 !important;
+    background: #f8fafc !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.staff-appointment-view-only .pediatrician-appointment-queue-progress .pat-queue-progress-stage {
+    cursor: default !important;
+}
+
+#staffAppointmentEditCalendar {
+    --fc-border-color: var(--border-color, #e2e8f0);
+    --fc-today-bg-color: transparent;
+    min-width: 0;
+    font-size: var(--fs-tiny);
+}
+
+#staffAppointmentEditCalendar .fc-toolbar.fc-header-toolbar { margin-bottom: 8px; }
+#staffAppointmentEditCalendar .fc-toolbar-title { color: var(--text-main); font-size: 13px; font-weight: 800; }
+#staffAppointmentEditCalendar .fc-button {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    padding: 2px 8px;
+    font-size: var(--fs-tiny);
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+#staffAppointmentEditCalendar .fc-button:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+#staffAppointmentEditCalendar .fc-button-active,
+#staffAppointmentEditCalendar .fc-button:active { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; box-shadow: none !important; }
+#staffAppointmentEditCalendar .fc-col-header-cell-cushion { padding: 4px 2px; font-size: var(--fs-micro); text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
+#staffAppointmentEditCalendar .fc-daygrid-day { cursor: pointer; transition: background 0.15s ease; }
+#staffAppointmentEditCalendar .fc-daygrid-day-frame { min-height: 48px; }
+#staffAppointmentEditCalendar .fc-daygrid-day-number { padding: 2px 4px; font-size: var(--fs-tiny); }
+#staffAppointmentEditCalendar .fc-daygrid-day-events { margin: 0 2px 2px; min-height: 0; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-closed,
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-full { cursor: not-allowed; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-closed .fc-daygrid-day-number { color: #cbd5e1; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-open { background: #e0f2fe; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-limited { background: #fffbeb; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-full { background: #fef2f2; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-open:hover { background: #bae6fd; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-limited:hover { background: #fde68a; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-selected {
+    background: var(--primary) !important;
+    background-color: var(--primary) !important;
+    box-shadow: inset 0 0 0 2px var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-selected .fc-daygrid-day-top,
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-selected .fc-daygrid-day-frame { background: transparent !important; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-selected .fc-daygrid-day-number { color: #ffffff !important; font-weight: 700; }
+#staffAppointmentEditCalendar .fc-daygrid-day.bk-cell-selected .fc-event { background: rgba(255, 255, 255, 0.3) !important; color: #ffffff !important; }
+#staffAppointmentEditCalendar .fc-day-today .fc-daygrid-day-number { font-weight: 800; text-decoration: underline; color: var(--primary); }
+#staffAppointmentEditCalendar .fc-event {
+    border: none;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    padding: 0 3px;
+    line-height: 1.4;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+#staffAppointmentEditCalendar .bk-ev-open { background: transparent; color: #0369a1; }
+#staffAppointmentEditCalendar .bk-ev-limited { background: transparent; color: #92400e; }
+#staffAppointmentEditCalendar .bk-ev-full { background: transparent; color: #b91c1c; cursor: not-allowed; }
+#staffAppointmentEditCalendar .fc-event .fc-event-title,
+#staffAppointmentEditCalendar .fc-event .fc-event-main { color: inherit; }
+#staffAppointmentEditCalendar .bk-bg-closed { background: #f1f5f9; opacity: 1; }
+
+@media (max-width: 640px) {
+    #staffAppointmentEditCalendar .fc-toolbar-title { font-size: 12px; }
+    #staffAppointmentEditCalendar .fc-button { padding: 3px 7px; }
+    #staffAppointmentEditCalendar .fc-daygrid-day-frame { min-height: 36px; }
+    #staffAppointmentEditCalendar .fc-event { font-size: var(--fs-micro); }
+}
+
+@media (max-width: 380px) {
+    #staffAppointmentEditCalendar .fc-event { display: none; }
+}
+
+.pediatrician-appointment-table .usr-profile-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pediatrician-appointment-table .usr-profile-cell .usr-profile-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #cbd5e1;
+    flex-shrink: 0;
+    display: block;
+}
+
+.pediatrician-appointment-table .usr-profile-cell .usr-avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0284c7;
+    border: 1.5px solid #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: var(--fs-caption);
+    flex-shrink: 0;
+}
+
+.pediatrician-appointment-table .usr-profile-cell .usr-profile-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pediatrician-appointment-table .usr-profile-cell .usr-profile-info strong,
+.pediatrician-appointment-table .usr-profile-cell .usr-profile-info span {
+    display: block;
+}

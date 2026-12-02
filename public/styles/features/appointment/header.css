@@ -1,0 +1,7 @@
+
+.pat-appt-header-actions,
+.staff-appointment-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

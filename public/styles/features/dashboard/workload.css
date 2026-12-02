@@ -1,0 +1,126 @@
+
+.pediatrician-dashboard-workload {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+.sq-appointment-list {
+    display: flex;
+    flex-direction: column;
+}
+.sq-appointment-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.sq-appointment-item:last-child {
+    border-bottom: none;
+}
+.sq-appointment-avatar {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: var(--fs-body);
+    font-weight: 700;
+}
+.sq-appointment-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.sq-appointment-info {
+    flex: 1;
+    min-width: 0;
+}
+.sq-appointment-name {
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    color: #0f172a;
+}
+.sq-appointment-type {
+    font-size: calc(12px * var(--fs-scale));
+    color: #64748b;
+}
+.sq-appointment-time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: calc(12px * var(--fs-scale));
+    font-weight: 600;
+    color: #0284c7;
+    white-space: nowrap;
+}
+.pediatrician-dashboard-queue {
+    display: flex;
+    flex-direction: column;
+}
+.pediatrician-dashboard-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.pediatrician-dashboard-queue-item:last-child {
+    border-bottom: none;
+}
+.pediatrician-dashboard-queue-number {
+    display: grid;
+    min-width: 42px;
+    height: 36px;
+    place-items: center;
+    border-radius: 8px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 800;
+    font-size: var(--fs-caption);
+}
+.pediatrician-dashboard-queue-copy {
+    flex: 1;
+    min-width: 0;
+}
+.pediatrician-dashboard-queue-copy strong {
+    display: block;
+    font-size: var(--fs-caption);
+    color: #0f172a;
+}
+.pediatrician-dashboard-queue-copy span {
+    font-size: calc(12px * var(--fs-scale));
+    color: #64748b;
+}
+.pediatrician-dashboard-queue-status {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+}
+.pediatrician-dashboard-queue-status.is-waiting {
+    background: #fef3c7;
+    color: #d97706;
+}
+.pediatrician-dashboard-queue-status.is-in-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+.pediatrician-dashboard-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px;
+    color: #64748b;
+    text-align: center;
+}
+.pediatrician-dashboard-empty i {
+    font-size: var(--fs-h2);
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}

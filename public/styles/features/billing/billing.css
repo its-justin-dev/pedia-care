@@ -1,0 +1,518 @@
+.billing-ledger-panel {
+    margin-top: 4px;
+}
+
+.billing-ledger-toolbar {
+    justify-content: flex-start;
+}
+
+.billing-ledger-toolbar .usr-search-box {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+}
+
+.billing-filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.billing-filter-reset {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.billing-filter-reset:hover {
+    color: #0f172a;
+    text-decoration: underline;
+}
+
+.billing-ledger-count {
+    flex-basis: 100%;
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.billing-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+}
+
+.billing-status-issued {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.billing-status-draft {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+}
+
+.billing-status-void {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.billing-ledger-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.billing-ledger-pagination > div {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.billing-page-button {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    text-decoration: none;
+}
+
+.billing-page-button:hover {
+    background: #f8fafc;
+}
+
+@media (max-width: 640px) {
+    .billing-ledger-toolbar .usr-search-box {
+        min-width: 100%;
+        max-width: none;
+    }
+}
+
+.billing-actions-cell {
+    white-space: nowrap;
+}
+
+.billing-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.table-ui .billing-view-invoice-btn,
+.table-ui .billing-edit-invoice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    background: #f0f9ff;
+    color: #0369a1;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: none;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.table-ui .billing-view-invoice-btn:hover,
+.table-ui .billing-edit-invoice-btn:hover {
+    border-color: #7dd3fc;
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.table-ui .billing-view-invoice-btn i,
+.table-ui .billing-edit-invoice-btn i {
+    font-size: 13px;
+}
+
+.table-ui .billing-view-invoice-btn:focus-visible,
+.table-ui .billing-edit-invoice-btn:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.24);
+    outline-offset: 2px;
+}
+
+.billing-invoice-button {
+}
+
+.billing-editor-dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    max-width: min(90vw, 720px);
+    width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    /* A native dialog has no motion of its own, so it reads the shared modal's tokens instead: in
+       from above the centre, out through the top. Keeping the dialog in the top layer for the exit
+       is what `overlay` and `display` with allow-discrete buy here, otherwise it would snap to the
+       static position while still visible. */
+    opacity: 0;
+    transform: translateY(var(--pc-modal-shift, -40px));
+    transition: opacity var(--pc-modal-motion, 0.3s cubic-bezier(0.4, 0, 0.2, 1)),
+        transform var(--pc-modal-motion, 0.3s cubic-bezier(0.4, 0, 0.2, 1)),
+        overlay var(--pc-modal-motion, 0.3s cubic-bezier(0.4, 0, 0.2, 1)) allow-discrete,
+        display var(--pc-modal-motion, 0.3s cubic-bezier(0.4, 0, 0.2, 1)) allow-discrete;
+}
+
+.billing-editor-dialog[open] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@starting-style {
+    .billing-editor-dialog[open] {
+        opacity: 0;
+        transform: translateY(var(--pc-modal-shift, -40px));
+    }
+}
+
+.billing-editor-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+    opacity: 0;
+    transition: opacity var(--pc-modal-motion, 0.3s cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.billing-editor-dialog[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .billing-editor-dialog[open]::backdrop {
+        opacity: 0;
+    }
+}
+
+.billing-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.billing-editor-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.billing-editor-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.billing-editor-header button:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.billing-editor-message {
+    margin: 16px 24px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.billing-editor-message.is-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.billing-editor-form {
+    padding: 24px;
+}
+
+.billing-editor-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.billing-editor-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 80px 100px 100px auto;
+    gap: 12px;
+    align-items: start;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.billing-editor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.billing-editor-field span {
+    font-size: var(--fs-tiny);
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.billing-editor-field input,
+.billing-editor-field select {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+}
+
+.billing-editor-field input:focus,
+.billing-editor-field select:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.billing-editor-line-total {
+    padding: 8px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: right;
+}
+
+.billing-editor-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #dc2626;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.billing-editor-remove:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+.billing-editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.billing-editor-total {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.billing-editor-total strong {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.billing-editor-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .billing-editor-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .billing-editor-row .billing-editor-remove {
+        width: 100%;
+    }
+}
+
+/* The payment dialog is stacked over the invoice drawer, so it takes the shared modal layer's
+   z-index and needs no override of its own. */
+#paymentModal .usr-req {
+    font-size: var(--fs-tiny);
+    font-weight: 500;
+    color: #64748b;
+}
+
+#paymentModal .reg-opt {
+    font-size: var(--fs-tiny);
+    font-weight: 400;
+    color: #94a3b8;
+}
+
+#paymentModal .invoice-summary-cell {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+#paymentModal .invoice-balance-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+#paymentModal .invoice-summary-label {
+    color: #475569;
+}
+
+#paymentModal .invoice-summary-value {
+    color: #0f172a;
+}
+
+#paymentModal .ph-id-value-balance-due {
+    color: #0f172a;
+}
+
+.payment-amount-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.payment-amount-currency {
+    position: absolute;
+    left: 12px;
+    z-index: 1;
+    font-size: 14px;
+    font-weight: 700;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.payment-amount-input {
+    padding-left: 28px;
+}
+
+#paymentModalReceiptNumber {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.payment-modal-message {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.payment-modal-message.is-error {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.or-receipt-number-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.or-print-receipt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    background: #f0f9ff;
+    color: #0369a1;
+    font: inherit;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.or-print-receipt-btn:hover {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #0284c7;
+}
+
+.or-print-receipt-btn:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.24);
+    outline-offset: 2px;
+}
+
+.or-print-receipt-btn i {
+    font-size: 11px;
+}
+
+#orReceiptPrintTarget {
+    display: none;
+}
+
+.swal2-container {
+    z-index: 3000 !important;
+}

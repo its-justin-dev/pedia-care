@@ -1,0 +1,357 @@
+@import url('./hero.css');
+@import url('./services.css');
+@import url('./about.css?v=20261020-uiux18');
+@import url('./schedule.css');
+@import url('./contact.css');
+
+.welcome-page {
+    overflow-x: clip;
+}
+
+.welcome-page .container,
+.welcome-page .navbar-container,
+.welcome-page .footer-container {
+    width: min(100%, 1240px);
+}
+
+.welcome-page main > section {
+    scroll-margin-top: 84px;
+}
+
+.welcome-page .section-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.25;
+}
+
+.welcome-page .section-subtitle {
+    width: min(100%, 620px);
+    margin-bottom: clamp(28px, 4vw, 48px);
+    line-height: 1.65;
+}
+
+.welcome-page .hero-title {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    text-wrap: balance;
+}
+
+.welcome-page .hero-desc,
+.welcome-page .about-details-desc,
+.welcome-page .sq-service-desc,
+.welcome-page .sq-contact-card p,
+.welcome-page .sq-sched-features li,
+.welcome-page .contact-item span {
+    overflow-wrap: anywhere;
+}
+
+.welcome-page .hero-container,
+.welcome-page .about-container {
+    min-width: 0;
+}
+
+.welcome-page .hero-content,
+.welcome-page .hero-visual,
+.welcome-page .about-card,
+.welcome-page .about-details-content,
+.welcome-page .sq-service-card,
+.welcome-page .sq-sched-card,
+.welcome-page .sq-contact-card,
+.welcome-page .footer-col {
+    min-width: 0;
+}
+
+.welcome-page .services-grid,
+.welcome-page .schedule-grid,
+.welcome-page .contact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.welcome-page .sq-service-footer {
+    flex-wrap: wrap;
+}
+
+.welcome-page .sq-service-tag {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.welcome-page .sq-sched-header {
+    gap: 10px;
+}
+
+.welcome-page .sq-sched-day {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.welcome-page .sq-sched-badge {
+    max-width: 100%;
+    text-align: center;
+}
+
+.welcome-page .emergency-alert {
+    align-items: flex-start;
+}
+
+.welcome-page .hours-row {
+    align-items: flex-start;
+}
+
+.welcome-page .hours-row .time {
+    white-space: normal;
+    text-align: right;
+}
+
+@media (max-width: 1100px) {
+    .welcome-page .navbar-links {
+        display: none;
+    }
+
+    .welcome-page .mobile-toggle {
+        display: flex;
+    }
+}
+
+@media (max-width: 960px) {
+    .welcome-page .hero-section {
+        padding: 48px 0 56px;
+    }
+
+    .welcome-page .hero-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .welcome-page .hero-content {
+        max-width: 760px;
+    }
+
+    .welcome-page .hero-visual {
+        width: min(100%, 680px);
+    }
+
+    .welcome-page .about-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .welcome-page .services-grid,
+    .welcome-page .schedule-grid,
+    .welcome-page .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-page .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .welcome-page .container,
+    .welcome-page .navbar-container,
+    .welcome-page .footer-container {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .welcome-page .hero-section {
+        padding: 36px 0 42px;
+    }
+
+    .welcome-page .hero-title {
+        font-size: clamp(1.85rem, 8vw, 2.5rem);
+        margin-bottom: 14px;
+    }
+
+    .welcome-page .hero-desc {
+        margin-bottom: 20px;
+    }
+
+    .welcome-page .hero-ribbon {
+        align-items: stretch;
+    }
+
+    .welcome-page .ribbon-cell {
+        width: 100%;
+        min-width: 0;
+        align-items: flex-start;
+        overflow-wrap: anywhere;
+    }
+
+    .welcome-page .widget-top-banner {
+        padding: 14px 16px;
+    }
+
+    .welcome-page .widget-body {
+        padding: 16px;
+    }
+
+    .welcome-page .widget-stat-mini {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .welcome-page .stat-left {
+        min-width: 0;
+    }
+
+    .welcome-page .stat-title {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .welcome-page .services-section,
+    .welcome-page .about-section,
+    .welcome-page .schedule-section,
+    .welcome-page .contact-section {
+        padding: 44px 0;
+    }
+
+    .welcome-page .services-grid,
+    .welcome-page .schedule-grid,
+    .welcome-page .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .welcome-page .sq-service-card,
+    .welcome-page .sq-contact-card {
+        padding: 20px;
+    }
+
+    .welcome-page .sq-sched-header {
+        padding: 14px 16px;
+    }
+
+    .welcome-page .sq-sched-body {
+        padding: 16px;
+    }
+
+    .welcome-page .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .welcome-page .footer-bottom {
+        align-items: flex-start;
+    }
+
+    .welcome-page .footer-bottom-links {
+        gap: 12px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .welcome-page .container,
+    .welcome-page .navbar-container,
+    .welcome-page .footer-container {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .welcome-page .navbar-container {
+        gap: 8px;
+    }
+
+    .welcome-page .navbar-brand {
+        gap: 8px;
+    }
+
+    .welcome-page .brand-title {
+        font-size: 0.9rem;
+    }
+
+    .welcome-page .navbar-actions {
+        gap: 6px;
+    }
+
+    .welcome-page .navbar-actions .btn {
+        display: inline-flex !important;
+        height: 36px;
+        padding: 0 10px;
+        font-size: 0.75rem;
+    }
+
+    .welcome-page .navbar-actions .btn-desktop-only {
+        display: none !important;
+    }
+
+    .welcome-page .navbar-actions .btn span {
+        display: none;
+    }
+
+    .welcome-page .navbar-actions .mobile-toggle {
+        display: flex;
+    }
+
+    .welcome-page .mobile-drawer-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .welcome-page .widget-clinic-info span {
+        display: block;
+        max-width: 160px;
+        overflow-wrap: anywhere;
+    }
+
+    .welcome-page .widget-badge {
+        padding: 4px 7px;
+        font-size: var(--fs-tiny);
+    }
+
+    .welcome-page .sq-service-card,
+    .welcome-page .sq-contact-card {
+        padding: 18px;
+    }
+
+    .welcome-page .sq-service-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-page .about-kpi-grid {
+        gap: 8px;
+    }
+
+    .welcome-page .about-kpi-box {
+        padding: 12px;
+    }
+
+    .welcome-page .about-kpi-label {
+        overflow-wrap: anywhere;
+    }
+
+    .welcome-page .hours-row {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .welcome-page .hours-row .time {
+        text-align: left;
+    }
+}
+
+@media (max-width: 350px) {
+    .welcome-page .widget-top-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-page .widget-stat-mini {
+        align-items: flex-start;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-page *,
+    .welcome-page *::before,
+    .welcome-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

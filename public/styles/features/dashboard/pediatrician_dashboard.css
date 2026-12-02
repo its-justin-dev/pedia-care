@@ -1,0 +1,1023 @@
+.pediatrician-dashboard-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "identity actions"
+        "details details";
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 12px;
+    margin-bottom: 22px;
+    margin-top: -10px;
+    padding: 24px 28px;
+    border: 1px solid #bae6fd;
+    border-radius: 18px;
+    background:
+        linear-gradient(125deg, #ffffff 0%, #f0f9ff 100%);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+    color: #0f172a;
+    overflow: hidden;
+}
+
+.pediatrician-dashboard-banner-main {
+    grid-area: identity;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.pediatrician-dashboard-banner-avatar {
+    position: relative;
+    display: grid;
+    width: 126px;
+    height: 126px;
+    flex: 0 0 126px;
+    place-items: center;
+    border: 2px solid #bae6fd;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0284c7;
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pediatrician-dashboard-banner-avatar > i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #10b981;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.pediatrician-dashboard-banner-avatar > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.pediatrician-dashboard-banner-copy {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-banner-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: #0369a1;
+    font-size: var(--fs-tiny);
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.pediatrician-dashboard-banner-profile-tags {
+    grid-area: details;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pediatrician-dashboard-banner-profile-tags span {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 4px 9px;
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #334155;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pediatrician-dashboard-banner-profile-tags i {
+    color: #0284c7;
+}
+
+.pediatrician-dashboard-banner-copy h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.pediatrician-dashboard-banner-copy p {
+    margin: 5px 0 0;
+    color: #475569;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+}
+
+.pediatrician-dashboard-banner-actions {
+    grid-area: actions;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pediatrician-dashboard-banner-date {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #334155;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pediatrician-dashboard-banner-date i {
+    color: #0284c7;
+}
+
+.pediatrician-dashboard-banner-button {
+    min-height: 44px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.pediatrician-dashboard-banner-button:hover {
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+}
+
+@media (max-width: 900px) {
+    .pediatrician-dashboard-banner {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "identity"
+            "details"
+            "actions";
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .pediatrician-dashboard-banner-actions {
+        width: 100%;
+    }
+
+    .pediatrician-dashboard-banner-date,
+    .pediatrician-dashboard-banner-button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 540px) {
+    .pediatrician-dashboard-banner {
+        padding: 16px 14px;
+    }
+
+    .pediatrician-dashboard-banner-main {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .pediatrician-dashboard-banner-avatar {
+        width: 108px;
+        height: 108px;
+        flex-basis: 108px;
+    }
+
+    .pediatrician-dashboard-banner-copy h2 {
+        font-size: var(--fs-h4);
+    }
+
+    .pediatrician-dashboard-banner-profile-tags {
+        gap: 6px;
+    }
+
+    .pediatrician-dashboard-banner-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pediatrician-dashboard-banner-date,
+    .pediatrician-dashboard-banner-button {
+        width: 100%;
+        min-height: 48px;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 360px) {
+    .pediatrician-dashboard-banner {
+        padding: 14px 12px;
+    }
+
+    .pediatrician-dashboard-banner-main {
+        gap: 12px;
+    }
+
+    .pediatrician-dashboard-banner-avatar {
+        width: 96px;
+        height: 96px;
+        flex-basis: 96px;
+    }
+}
+.pediatrician-dashboard-page,
+.pediatrician-dashboard-page .layout,
+.pediatrician-dashboard-page main.content,
+.pediatrician-dashboard-page .sq-dashboard,
+.pediatrician-dashboard-page .sq-dashboard > *,
+.pediatrician-dashboard-page .sq-card,
+.pediatrician-dashboard-page .sq-card-header,
+.pediatrician-dashboard-page .sq-card-header > div {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-page {
+    overflow-x: clip;
+}
+
+.pediatrician-dashboard-page main.content {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-page .sq-dashboard {
+    width: 100%;
+    gap: 20px;
+}
+
+.pediatrician-dashboard-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+}
+
+.pediatrician-dashboard-alert i {
+    margin-top: 2px;
+    color: #d97706;
+}
+
+.pediatrician-dashboard-workload > *,
+.pediatrician-dashboard-activity > * {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-analytics,
+.pediatrician-dashboard-workload,
+.pediatrician-dashboard-activity {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pediatrician-dashboard-activity {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.pediatrician-dashboard-analytics .sq-chart-card {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-chart-body {
+    min-height: 320px;
+}
+
+#pediatricianActivityChart,
+#pediatricianServicesChart,
+#pediatricianIncomeChart,
+#pediatricianStatusChart,
+#pediatricianAgeChart,
+#pediatricianMilestoneChart,
+.pediatrician-dashboard-page .apexcharts-canvas,
+.pediatrician-dashboard-page .apexcharts-svg {
+    width: 100% !important;
+    max-width: 100%;
+}
+
+.pediatrician-dashboard-empty-chart,
+.pediatrician-dashboard-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 250px;
+    padding: 20px;
+    color: #64748b;
+    text-align: center;
+}
+
+.pediatrician-dashboard-empty-chart i,
+.pediatrician-dashboard-empty > i {
+    color: #94a3b8;
+    font-size: 30px;
+}
+
+.pediatrician-dashboard-empty strong {
+    color: #334155;
+    font-size: var(--fs-small);
+}
+
+.pediatrician-dashboard-empty span {
+    max-width: 34ch;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+}
+
+.pediatrician-dashboard-workload .sq-appointment-list {
+    max-height: 420px;
+}
+
+.pediatrician-dashboard-queue {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 14px 18px;
+}
+
+.pediatrician-dashboard-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.pediatrician-dashboard-queue-number {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: var(--fs-body);
+    font-weight: 800;
+}
+
+.pediatrician-dashboard-queue-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pediatrician-dashboard-queue-copy strong,
+.pediatrician-dashboard-queue-copy span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pediatrician-dashboard-queue-copy strong {
+    color: #0f172a;
+    font-size: var(--fs-small);
+}
+
+.pediatrician-dashboard-queue-copy span {
+    color: #64748b;
+    font-size: var(--fs-caption);
+}
+
+.pediatrician-dashboard-queue-status {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: var(--fs-badge);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pediatrician-dashboard-queue-status.is-waiting {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.pediatrician-dashboard-queue-status.is-in-progress {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.pediatrician-dashboard-recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 18px;
+}
+
+.pediatrician-dashboard-recent-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.pediatrician-dashboard-recent-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.pediatrician-dashboard-recent-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pediatrician-dashboard-recent-copy strong,
+.pediatrician-dashboard-recent-copy span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pediatrician-dashboard-recent-copy strong {
+    color: #0f172a;
+    font-size: var(--fs-small);
+}
+
+.pediatrician-dashboard-recent-copy span,
+.pediatrician-dashboard-recent-item time {
+    color: #64748b;
+    font-size: var(--fs-caption);
+}
+
+.pediatrician-dashboard-recent-item time {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.pediatrician-dashboard-shortcuts .sq-actions-list {
+    gap: 8px;
+}
+
+.pediatrician-dashboard-income {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pediatrician-dashboard-income .sq-card {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-income-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 20px 20px;
+}
+
+.pediatrician-dashboard-income-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 1px solid #bae6fd;
+}
+
+.pediatrician-dashboard-income-hero-label {
+    color: #0369a1;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pediatrician-dashboard-income-hero-value {
+    color: #0f172a;
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.pediatrician-dashboard-income-hero-note {
+    color: #475569;
+    font-size: var(--fs-caption);
+}
+
+.pediatrician-dashboard-income-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pediatrician-dashboard-income-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.pediatrician-dashboard-income-tile > i {
+    color: #0284c7;
+    font-size: var(--fs-body);
+    margin-bottom: 4px;
+}
+
+.pediatrician-dashboard-income-tile-label {
+    color: #64748b;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+}
+
+.pediatrician-dashboard-income-tile-value {
+    color: #0f172a;
+    font-size: var(--fs-small);
+    font-weight: 700;
+}
+
+.pediatrician-dashboard-income-chart {
+    padding: 12px 0 0;
+    border-top: 1px solid #f1f5f9;
+}
+
+.pediatrician-dashboard-income-chart-head {
+    color: #64748b;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+#pediatricianIncomeChart {
+    min-height: 220px;
+}
+
+.pediatrician-dashboard-income-chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    color: #64748b;
+    font-size: var(--fs-caption);
+    text-align: center;
+}
+
+.pediatrician-dashboard-clinical-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+.pediatrician-dashboard-clinical-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 8px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.pediatrician-dashboard-clinical-tile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: var(--fs-body);
+}
+
+.pediatrician-dashboard-clinical-tile-value {
+    color: #0f172a;
+    font-size: var(--fs-h3);
+    font-weight: 800;
+}
+
+.pediatrician-dashboard-clinical-tile-label {
+    color: #64748b;
+    font-size: calc(12px * var(--fs-scale));
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.pediatrician-dashboard-recent-invoices {
+    padding: 4px 20px 20px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.pediatrician-dashboard-recent-invoices-head {
+    color: #334155;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    padding: 14px 0 8px;
+}
+
+.pediatrician-dashboard-invoice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.pediatrician-dashboard-invoice-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+}
+
+.pediatrician-dashboard-invoice-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pediatrician-dashboard-invoice-number {
+    color: #0f172a;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pediatrician-dashboard-invoice-patient {
+    color: #64748b;
+    font-size: calc(12px * var(--fs-scale));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pediatrician-dashboard-invoice-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.pediatrician-dashboard-invoice-amount {
+    color: #0f172a;
+    font-size: var(--fs-small);
+    font-weight: 700;
+}
+
+.pediatrician-dashboard-invoice-status {
+    font-size: calc(12px * var(--fs-scale));
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.pediatrician-dashboard-invoice-status.is-paid {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.pediatrician-dashboard-invoice-status.is-open {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.pediatrician-dashboard-invoice-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px 16px;
+    color: #64748b;
+    font-size: var(--fs-small);
+    text-align: center;
+}
+
+.pediatrician-dashboard-invoice-empty i {
+    color: #cbd5e1;
+    font-size: var(--fs-h2);
+}
+
+.pediatrician-dashboard-insights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pediatrician-dashboard-insights .sq-chart-card {
+    min-width: 0;
+}
+
+#pediatricianStatusChart,
+#pediatricianAgeChart,
+#pediatricianMilestoneChart {
+    min-height: 290px;
+}
+
+.pediatrician-dashboard-reminders {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pediatrician-dashboard-reminders > * {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-reminder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 14px 18px;
+}
+
+.pediatrician-dashboard-reminder-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+}
+
+.pediatrician-dashboard-reminder-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-weight: 700;
+}
+
+.pediatrician-dashboard-reminder-avatar.is-birthday {
+    background: #fef3c7;
+    color: #d97706;
+    font-size: var(--fs-body);
+}
+
+.pediatrician-dashboard-reminder-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pediatrician-dashboard-reminder-copy strong {
+    color: #0f172a;
+    font-size: var(--fs-small);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pediatrician-dashboard-reminder-copy span {
+    color: #64748b;
+    font-size: calc(12px * var(--fs-scale));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pediatrician-dashboard-reminder-when {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #475569;
+    font-size: calc(12px * var(--fs-scale));
+}
+
+.pediatrician-dashboard-reminder-when strong {
+    font-size: calc(12px * var(--fs-scale));
+    color: #0369a1;
+}
+
+.pediatrician-dashboard-reminder-when span {
+    color: #94a3b8;
+}
+
+.pediatrician-dashboard-reminder-when.is-soon strong {
+    color: #d97706;
+}
+
+.pediatrician-dashboard-reminder-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.pediatrician-dashboard-attention-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px;
+}
+
+.pediatrician-dashboard-attention-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pediatrician-dashboard-attention-item:hover {
+    border-color: #bae6fd;
+    transform: translateY(-1px);
+}
+
+.pediatrician-dashboard-attention-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: var(--fs-body);
+}
+
+.pediatrician-dashboard-attention-item.is-warn .pediatrician-dashboard-attention-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.pediatrician-dashboard-attention-item.is-danger .pediatrician-dashboard-attention-icon {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.pediatrician-dashboard-attention-item.is-info .pediatrician-dashboard-attention-icon {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.pediatrician-dashboard-attention-label {
+    color: #334155;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    min-width: 0;
+}
+
+.pediatrician-dashboard-attention-value {
+    margin-left: auto;
+    color: #0f172a;
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.pediatrician-dashboard-attention-item.is-clear .pediatrician-dashboard-attention-value {
+    color: #10b981;
+}
+
+@media (max-width: 1100px) {
+    .pediatrician-dashboard-analytics,
+    .pediatrician-dashboard-workload,
+    .pediatrician-dashboard-income,
+    .pediatrician-dashboard-activity {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pediatrician-dashboard-insights,
+    .pediatrician-dashboard-reminders {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .pediatrician-dashboard-page main.content {
+        padding: 20px;
+    }
+
+    .pediatrician-dashboard-page .sq-dashboard {
+        gap: 18px;
+    }
+
+    .pediatrician-dashboard-chart-body {
+        min-height: 280px;
+        padding: 12px;
+    }
+
+    .pediatrician-dashboard-income-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pediatrician-dashboard-insights,
+    .pediatrician-dashboard-reminders {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pediatrician-dashboard-clinical-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px;
+    }
+
+    .pediatrician-dashboard-workload .sq-appointment-list,
+    .pediatrician-dashboard-queue,
+    .pediatrician-dashboard-recent-list {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 479px) {
+    .pediatrician-dashboard-page main.content {
+        padding: 14px;
+    }
+
+    .pediatrician-dashboard-page .sq-dashboard {
+        gap: 14px;
+    }
+
+    .pediatrician-dashboard-queue-item {
+        flex-wrap: wrap;
+    }
+
+    .pediatrician-dashboard-queue-status {
+        margin-left: 54px;
+    }
+
+    .pediatrician-dashboard-recent-item {
+        flex-wrap: wrap;
+    }
+
+    .pediatrician-dashboard-recent-item time {
+        margin-left: 49px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pediatrician-dashboard-page *,
+    .pediatrician-dashboard-page *::before,
+    .pediatrician-dashboard-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

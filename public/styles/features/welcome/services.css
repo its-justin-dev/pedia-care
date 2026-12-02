@@ -1,0 +1,122 @@
+.services-section {
+    padding: 64px 0;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.sq-service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    transition: all 0.25s ease;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.sq-service-card:hover {
+    transform: translateY(-2px);
+    border-color: #bae6fd;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.07);
+}
+
+.sq-service-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.sq-service-title {
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.sq-service-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-body);
+    flex-shrink: 0;
+    background: #f0f9ff;
+    color: #0284c7;
+    border: 1px solid #e0f2fe;
+}
+
+.sq-service-desc {
+    font-size: var(--fs-small);
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.sq-service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed #e2e8f0;
+    margin-top: auto;
+    gap: 8px;
+}
+
+.sq-service-link {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: #0284c7;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.sq-service-link:hover {
+    color: #0369a1;
+}
+
+.sq-service-tag {
+    font-size: calc(12px * var(--fs-scale));
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .services-section {
+        padding: 44px 0;
+    }
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .sq-service-card {
+        padding: 18px 20px;
+    }
+}

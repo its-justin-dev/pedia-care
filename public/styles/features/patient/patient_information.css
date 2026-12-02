@@ -1,0 +1,167 @@
+/* Button under the Pediatric Patient ID photo and the patient information modal body. */
+
+.pi-info-button {
+    display: flex;
+    width: 140px;
+    margin-top: 8px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 8px;
+    border: 1px solid var(--primary-border, #bae6fd);
+    border-radius: 8px;
+    background: var(--primary-light, #f0f9ff);
+    color: var(--primary-dark, #075985);
+    font-size: var(--fs-tiny);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pi-info-button:hover {
+    border-color: var(--primary, #0284c7);
+    background: var(--primary-subtle, #e0f2fe);
+    color: var(--primary-dark, #075985);
+}
+
+.pi-info-button i {
+    font-size: 13px;
+}
+
+.pi-modal-body {
+    padding: 4px 0;
+}
+
+/* .bk-empty sets display:flex, which beats the hidden attribute and would leave the loading and
+   error notices painted on top of a record that loaded correctly. */
+.pi-modal-body [hidden] {
+    display: none !important;
+}
+
+.pi-record {
+    display: grid;
+    gap: 18px;
+}
+
+.pi-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pi-portrait {
+    display: flex;
+    width: 120px;
+    flex: 0 0 120px;
+    align-items: center;
+    flex-direction: column;
+}
+
+.pi-portrait-img,
+.pi-portrait-fallback {
+    display: flex;
+    width: 120px;
+    height: 150px;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #e2e8f0;
+    border-radius: 10px;
+    background: #eaf5fb;
+    color: #176b92;
+    font-size: 30px;
+    font-weight: 700;
+    object-fit: cover;
+}
+
+.pi-identity-text {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.pi-identity-text strong {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pi-identity-text span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.pi-section {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pi-section:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.pi-section-title {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+
+.pi-field {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.pi-field > span {
+    color: #64748b;
+    font-size: var(--fs-tiny);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.pi-field > strong {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.pi-measured {
+    margin: -4px 0 12px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.pi-notes {
+    margin: 12px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    white-space: pre-wrap;
+}
+
+.pi-empty {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 720px) {
+    .pi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pi-identity {
+        flex-direction: column;
+    }
+}

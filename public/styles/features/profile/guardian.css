@@ -1,0 +1,25 @@
+
+.profile-section-icon-guardian {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.profile-shared-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 0 0;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.profile-shared-note i {
+    color: #0284c7;
+    font-size: 1rem;
+    flex-shrink: 0;
+}

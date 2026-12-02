@@ -1,0 +1,221 @@
+.about-section {
+    padding: clamp(44px, 6vw, 80px) 0;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+}
+
+.about-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: clamp(12px, 1.5vw, 16px);
+    padding: clamp(20px, 2.5vw, 28px);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    min-width: 0;
+}
+
+.about-card-tag {
+    font-size: clamp(0.65rem, 1vw, 0.75rem);
+    font-weight: 700;
+    color: #0284c7;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+.about-card-title {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    text-wrap: balance;
+}
+
+.about-card-text {
+    font-size: clamp(0.8rem, 1.1vw, 0.875rem);
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 22px;
+    text-wrap: pretty;
+}
+
+.about-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.5vw, 16px);
+}
+
+.about-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.about-check-icon {
+    width: clamp(24px, 3vw, 28px);
+    height: clamp(24px, 3vw, 28px);
+    border-radius: 50%;
+    background: #f0f9ff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.7rem, 1vw, 0.8rem);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.about-check-text {
+    min-width: 0;
+}
+
+.about-check-text strong {
+    display: block;
+    font-size: clamp(0.8rem, 1.1vw, 0.875rem);
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.about-check-text p {
+    font-size: clamp(0.7rem, 1vw, 0.75rem);
+    color: #64748b;
+    margin-top: 2px;
+    line-height: 1.5;
+}
+
+.about-details-content {
+    min-width: 0;
+}
+
+.about-details-content .badge {
+    margin-bottom: 14px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.about-details-heading {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px 0;
+    text-wrap: balance;
+}
+
+.about-details-desc {
+    font-size: clamp(0.8rem, 1.1vw, 0.875rem);
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    text-wrap: pretty;
+}
+
+.about-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.5vw, 14px);
+    margin-top: 24px;
+}
+
+.about-kpi-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: clamp(12px, 1.5vw, 16px);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.about-kpi-number {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 700;
+    color: #0284c7;
+    line-height: 1.2;
+}
+
+.about-kpi-label {
+    font-size: clamp(0.65rem, 0.9vw, 0.75rem);
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 4px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+    .about-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .about-card,
+    .about-details-content {
+        max-width: 760px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-card {
+        padding: 20px;
+    }
+
+    .about-kpi-grid {
+        gap: 10px;
+    }
+
+    .about-kpi-box {
+        padding: 12px;
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    .about-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-kpi-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .about-kpi-label {
+        margin-top: 0;
+        text-align: right;
+    }
+}
+
+@media (max-width: 360px) {
+    .about-card {
+        padding: 16px;
+    }
+
+    .about-check-row {
+        gap: 10px;
+    }
+
+    .about-check-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 0.65rem;
+    }
+
+    .about-details-content .badge {
+        padding: 3px 10px;
+        font-size: var(--fs-micro);
+    }
+}

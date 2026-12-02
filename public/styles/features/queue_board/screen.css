@@ -1,0 +1,36 @@
+
+body {
+    min-height: 100vh;
+    background: #fff;
+}
+
+.queue-board-screen {
+    width: min(1600px, 100%);
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.queue-board-screen .pat-queue-board {
+    min-height: calc(100vh - 64px);
+    padding: 28px;
+}
+
+.queue-board-screen .pat-queue-board-heading h2 {
+    font-size: 1.75rem;
+}
+
+@media (max-width: 640px) {
+    .queue-board-screen {
+        padding: 12px;
+    }
+
+    .queue-board-screen .pat-queue-board {
+        min-height: calc(100vh - 24px);
+        padding: 16px;
+    }
+
+    .queue-board-screen .pat-queue-board-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,179 @@
+
+.pediatrician-dashboard-activity {
+    margin-bottom: 22px;
+}
+.pediatrician-dashboard-recent-list {
+    display: flex;
+    flex-direction: column;
+}
+.pediatrician-dashboard-recent-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.pediatrician-dashboard-recent-item:last-child {
+    border-bottom: none;
+}
+.pediatrician-dashboard-recent-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: var(--fs-body);
+}
+.pediatrician-dashboard-recent-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+.pediatrician-dashboard-recent-copy strong {
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    color: #0f172a;
+}
+.pediatrician-dashboard-recent-copy span {
+    font-size: calc(12px * var(--fs-scale));
+    color: #64748b;
+}
+.pediatrician-dashboard-recent-item time {
+    font-size: calc(12px * var(--fs-scale));
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.staff-dashboard-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+.staff-dashboard-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-dashboard-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+}
+.staff-dashboard-status.is-scheduled { background: #e0f2fe; color: #0284c7; }
+.staff-dashboard-status.is-waiting { background: #fef3c7; color: #d97706; }
+.staff-dashboard-status.is-in-progress { background: #dbeafe; color: #1d4ed8; }
+.staff-dashboard-status.is-completed { background: #dcfce7; color: #15803d; }
+.staff-dashboard-status.is-cancelled { background: #fee2e2; color: #b91c1c; }
+.staff-dashboard-status.is-missed { background: #f1f5f9; color: #64748b; }
+.staff-dashboard-list-foot {
+    margin: 0;
+    padding: 10px 16px;
+    font-size: calc(12px * var(--fs-scale));
+    color: #64748b;
+    border-top: 1px solid #f1f5f9;
+    background: #fafafa;
+}
+.staff-dashboard-queue {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.staff-dashboard-queue li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.staff-dashboard-queue li:last-child {
+    border-bottom: none;
+}
+.staff-dashboard-queue-number {
+    display: grid;
+    min-width: 44px;
+    height: 36px;
+    place-items: center;
+    border-radius: 8px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 800;
+    font-size: var(--fs-caption);
+}
+.staff-dashboard-queue-patient {
+    flex: 1;
+    min-width: 0;
+}
+.staff-dashboard-queue-patient strong {
+    display: block;
+    color: #0f172a;
+    font-size: var(--fs-caption);
+}
+.staff-dashboard-queue-patient small {
+    color: #64748b;
+    font-size: var(--fs-tiny);
+}
+.staff-dashboard-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px;
+    color: #64748b;
+    text-align: center;
+}
+.staff-dashboard-empty i {
+    font-size: var(--fs-h2);
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+.staff-dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.staff-dashboard-shortcuts a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+}
+.staff-dashboard-shortcuts a:hover {
+    border-color: #bae6fd;
+    background: #f0f9ff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+}
+.staff-dashboard-shortcuts a i:first-child {
+    font-size: var(--fs-h3);
+    color: #0284c7;
+}
+.staff-dashboard-shortcuts a span {
+    flex: 1;
+    min-width: 0;
+}
+.staff-dashboard-shortcuts a span strong {
+    display: block;
+    font-size: var(--fs-caption);
+    color: #0f172a;
+}
+.staff-dashboard-shortcuts a span small {
+    color: #64748b;
+    font-size: var(--fs-tiny);
+}
+.staff-dashboard-shortcuts a i:last-child {
+    font-size: var(--fs-small);
+    color: #94a3b8;
+}

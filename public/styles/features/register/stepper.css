@@ -1,0 +1,77 @@
+
+.reg-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding: 0 10px;
+}
+
+.reg-stepper-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+}
+
+.reg-step-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.reg-stepper-item.active .reg-step-badge {
+    background: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 0 0 4px #e0f2fe;
+}
+
+.reg-stepper-item.completed .reg-step-badge {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.reg-step-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.reg-step-num {
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+}
+
+.reg-step-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.reg-stepper-line {
+    flex: 1 1 auto;
+    height: 2px;
+    background: #e2e8f0;
+    margin: 0 12px;
+    transition: background 0.2s ease;
+}
+
+.reg-stepper-line.completed {
+    background: #10b981;
+}
+
+@media (max-width: 640px) {
+    .reg-step-text {
+        display: none;
+    }
+}

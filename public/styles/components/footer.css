@@ -1,0 +1,211 @@
+.main-footer {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 56px 0 24px 0;
+    margin-top: 48px;
+}
+
+.footer-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 36px;
+    margin-bottom: 40px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.footer-brand .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-body);
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
+    flex-shrink: 0;
+}
+
+.footer-brand .brand-title {
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.footer-desc {
+    font-size: var(--fs-caption);
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    max-width: 340px;
+}
+
+.footer-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: var(--fs-caption);
+    color: #475569;
+    word-break: break-word;
+}
+
+.contact-item i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #0284c7;
+    font-size: var(--fs-small);
+}
+
+.footer-heading {
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.footer-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-nav a {
+    font-size: var(--fs-caption);
+    color: #64748b;
+    transition: color 0.2s ease;
+    text-decoration: none;
+}
+
+.footer-nav a:hover {
+    color: #0284c7;
+}
+
+.hours-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-caption);
+    gap: 8px;
+}
+
+.hours-row .days {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.hours-row .time {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.hours-row.closed .time {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+    font-size: var(--fs-caption);
+    color: #94a3b8;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom-links a {
+    color: #64748b;
+    text-decoration: none;
+    font-size: var(--fs-caption);
+}
+
+.footer-bottom-links a:hover {
+    color: #0284c7;
+}
+
+@media (max-width: 960px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    .main-footer {
+        padding: 40px 0 20px 0;
+        margin-top: 32px;
+    }
+    .footer-container {
+        padding: 0 16px;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-bottom: 28px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .footer-nav a,
+    .footer-bottom-links a {
+        display: inline-block;
+        padding: 8px 0;
+    }
+}
+
+/* The 8px padding above only reaches ~35px; on touch the footer is the last place a thumb can still
+   aim, so the links get the shared 44px target instead. */
+@media (hover: none), (max-width: 1023.98px) {
+    .footer-nav a,
+    .footer-bottom-links a {
+        display: flex;
+        align-items: center;
+        min-height: var(--tap-min, 44px);
+    }
+}

@@ -1,0 +1,957 @@
+.table-ui {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.table-ui .usr-table-responsive,
+.table-ui .staff-dashboard-list-wrap,
+.table-ui .invoice-table-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.table-ui .usr-table-responsive::-webkit-scrollbar,
+.table-ui .staff-dashboard-list-wrap::-webkit-scrollbar,
+.table-ui .invoice-table-wrap::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-ui .usr-table-responsive::-webkit-scrollbar-track,
+.table-ui .staff-dashboard-list-wrap::-webkit-scrollbar-track,
+.table-ui .invoice-table-wrap::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.table-ui .usr-table-responsive::-webkit-scrollbar-thumb,
+.table-ui .staff-dashboard-list-wrap::-webkit-scrollbar-thumb,
+.table-ui .invoice-table-wrap::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.table-ui .usr-table-responsive:focus-visible,
+.table-ui .staff-dashboard-list-wrap:focus-visible,
+.table-ui .invoice-table-wrap:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.24);
+    outline-offset: -3px;
+}
+
+.table-ui .usr-table-responsive,
+.table-ui .staff-dashboard-list-wrap,
+.table-ui .invoice-table-wrap {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.table-ui .usr-table-responsive::-webkit-scrollbar,
+.table-ui .staff-dashboard-list-wrap::-webkit-scrollbar,
+.table-ui .invoice-table-wrap::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+.table-ui.pat-queue-table-scroll,
+.table-ui.invoice-table-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.table-ui table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.table-ui .pediatrician-appointment-table,
+.table-ui #patientApptTable {
+    min-width: 1180px;
+}
+
+.table-ui #patientsTable {
+    min-width: 1100px;
+}
+
+.table-ui .medrec-table {
+    min-width: 1260px;
+}
+
+.table-ui .billing-ledger-table {
+    min-width: 1040px;
+}
+
+.table-ui .pat-queue-table {
+    min-width: 800px;
+    border-collapse: separate;
+}
+
+.table-ui thead th {
+    padding: 12px 18px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: var(--fs-table-head);
+    font-weight: var(--fw-table-head);
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+}
+
+.table-ui thead th:last-child {
+    border-right: none;
+}
+
+.table-ui thead .pediatrician-appointment-group-heading,
+.table-ui thead .pat-appt-group-heading,
+.table-ui thead .medrec-group-heading {
+    text-align: center;
+    border-bottom-color: #cbd5e1;
+}
+
+.table-ui thead .pediatrician-appointment-rowspan-heading,
+.table-ui thead .pat-appt-rowspan-heading,
+.table-ui thead .medrec-rowspan-heading {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table-ui thead .pediatrician-appointment-group-start,
+.table-ui thead .pat-appt-group-start,
+.table-ui thead .medrec-group-start {
+    border-left: 1px solid #e2e8f0;
+}
+
+.table-ui thead .pediatrician-appointment-group-end,
+.table-ui thead .pat-appt-group-end,
+.table-ui thead .medrec-group-end {
+    border-right: 1px solid #e2e8f0;
+}
+
+.table-ui thead .pediatrician-appointment-subheadings th,
+.table-ui thead .pat-appt-subheadings th,
+.table-ui thead .medrec-subheadings th {
+    padding-top: 8px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    background: #f8fafc;
+    color: #94a3b8;
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.table-ui tbody tr {
+    transition: background 0.15s ease;
+}
+
+.table-ui tbody tr:hover {
+    background: #f8fafc;
+}
+
+.table-ui tbody td,
+.table-ui tbody th {
+    padding: 14px 18px;
+    font-size: var(--fs-table);
+    font-weight: var(--fw-table);
+    color: #374151;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+}
+
+.table-ui tbody td:last-child,
+.table-ui tbody th:last-child {
+    border-right: none;
+}
+
+/* Two-tier cells stack because their sub-lines are block-level
+   (.pediatrician-appointment-cell-sub, .billing-row-sub, .staff-dashboard-
+   table td strong/small, .medrec-cell-sub). A blanket `td > span` /
+   `td > strong` rule is deliberately NOT declared here: at this scope it
+   would outrank the status badges (.sq-status-*, .billing-status,
+   .staff-dashboard-status) and stretch them across the whole cell. */
+
+.table-ui tbody tr:last-child > td,
+.table-ui tbody tr:last-child > th {
+    border-bottom: none;
+}
+
+.table-ui tbody td.is-empty,
+.table-ui tbody td.pediatrician-appointment-empty-cell,
+.table-ui tbody td.pat-appt-empty,
+.table-ui tbody td.medrec-empty,
+.table-ui tbody td.billing-ledger-empty {
+    padding: 48px 24px;
+    color: #64748b;
+    text-align: center;
+    vertical-align: middle;
+    white-space: normal;
+    border-right: none;
+    min-width: 100%;
+}
+
+.table-ui tbody tr:has(> td.is-empty),
+.table-ui tbody tr:has(> td.pediatrician-appointment-empty-cell),
+.table-ui tbody tr:has(> td.pat-appt-empty),
+.table-ui tbody tr:has(> td.medrec-empty),
+.table-ui tbody tr:has(> td.billing-ledger-empty) {
+    border-bottom: none;
+}
+
+.table-ui [hidden] {
+    display: none !important;
+}
+
+.table-ui .pediatrician-appointment-empty {
+    display: flex;
+    min-height: 180px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: #64748b;
+    text-align: center;
+}
+
+.table-ui .pediatrician-appointment-empty i {
+    color: #94a3b8;
+    font-size: 28px;
+}
+
+.table-ui .pediatrician-appointment-empty strong {
+    color: #334155;
+    font-size: var(--fs-small);
+    font-weight: 600;
+}
+
+.table-ui .pediatrician-appointment-empty span {
+    max-width: 44ch;
+    font-size: var(--fs-caption);
+}
+
+.table-ui .medrec-empty-icon {
+    display: block;
+    margin-bottom: 10px;
+    color: #94a3b8;
+    font-size: 38px;
+}
+
+.table-ui .medrec-empty-title {
+    display: block;
+    margin-bottom: 6px;
+    color: #334155;
+    font-size: var(--fs-small);
+    font-weight: 600;
+}
+
+.table-ui .medrec-empty-sub {
+    display: block;
+    max-width: 44ch;
+    margin: 0 auto;
+    color: #94a3b8;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+}
+
+.appt-scroll-hint,
+.medrec-scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.appt-scroll-hint i,
+.medrec-scroll-hint i {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.appt-scroll-hint[hidden],
+.medrec-scroll-hint[hidden] {
+    display: none !important;
+}
+
+.table-ui .pediatrician-appointment-data,
+.table-ui .pat-appt-data {
+    font-size: var(--fs-caption);
+    white-space: nowrap;
+}
+
+.table-ui .pediatrician-appointment-id {
+    color: #0369a1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-ui .pediatrician-appointment-cell-sub,
+.table-ui .medrec-cell-sub {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: var(--fs-tiny);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.table-ui .pat-appt-id {
+    color: #374151;
+    font-size: var(--fs-caption);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.table-ui .pat-appt-code {
+    color: #374151;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-ui .pat-appt-date {
+    color: #374151;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-ui .pat-appt-time {
+    color: #374151;
+    font-size: var(--fs-caption);
+    white-space: nowrap;
+}
+
+.table-ui .pat-appt-type {
+    color: #374151;
+    font-size: var(--fs-small);
+    font-weight: 700;
+}
+
+.table-ui .pat-appt-booking-type,
+.table-ui .pat-appt-muted {
+    color: #374151;
+    font-size: var(--fs-caption);
+}
+
+.table-ui .pat-appt-queue-status {
+    display: block;
+    margin-top: 4px;
+    color: #374151;
+    font-size: var(--fs-micro);
+}
+
+.table-ui .pat-appt-remarks {
+    margin: 0;
+    color: #374151;
+    font-size: var(--fs-caption);
+}
+
+.table-ui .pat-appt-empty > i {
+    display: block;
+    margin-bottom: 10px;
+    color: #cbd5e1;
+    font-size: var(--fs-h2);
+}
+
+.table-ui .pat-appt-empty > strong {
+    display: block;
+    color: #1e293b;
+    font-size: var(--fs-body);
+}
+
+.table-ui .pat-appt-empty > p,
+.table-ui .pat-appt-empty > span {
+    display: block;
+    margin: 6px 0 14px;
+    font-size: var(--fs-caption);
+}
+
+.table-ui .pediatrician-appointment-remarks,
+.table-ui .pat-appt-remarks {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-ui .pediatrician-appointment-queue-status-in-progress,
+.table-ui .pediatrician-appointment-queue-status-waiting,
+.table-ui .pediatrician-appointment-queue-status-done,
+.table-ui .pediatrician-appointment-queue-status-skipped {
+    display: block;
+    margin-top: 4px;
+    font-size: inherit;
+    font-weight: 400;
+    color: inherit;
+}
+
+.table-ui .pat-appt-queue-status-in-progress,
+.table-ui .pat-appt-queue-status-waiting,
+.table-ui .pat-appt-queue-status-done,
+.table-ui .pat-appt-queue-status-skipped {
+    display: block;
+    margin-top: 4px;
+    font-size: var(--fs-micro);
+    font-weight: 600;
+}
+
+.table-ui .pat-appt-queue-status-in-progress { color: #0369a1; }
+.table-ui .pat-appt-queue-status-waiting { color: #b45309; }
+.table-ui .pat-appt-queue-status-done { color: #15803d; }
+.table-ui .pat-appt-queue-status-skipped { color: #b91c1c; }
+
+.table-ui .sq-status-badge {
+    display: inline-flex;
+    align-items: center;
+}
+
+.table-ui .pat-appt-queue {
+    display: inline-flex;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #374151;
+    font-size: var(--fs-caption);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.table-ui th.pediatrician-appointment-actions-col,
+.table-ui th.pat-appt-actions-heading {
+    min-width: 250px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.table-ui td.pediatrician-appointment-actions-td {
+    min-width: 250px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table-ui .staff-appointment-row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.table-ui .pediatrician-appointment-view-details,
+.table-ui .staff-appointment-billing-button,
+.table-ui .staff-appointment-edit-button,
+.table-ui .staff-appointment-cancel-button,
+.table-ui .medrec-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    background: #f0f9ff;
+    color: #0369a1;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: none;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.table-ui .pediatrician-appointment-view-details:hover,
+.table-ui .staff-appointment-billing-button:hover,
+.table-ui .staff-appointment-edit-button:hover,
+.table-ui .staff-appointment-cancel-button:hover,
+.table-ui .medrec-view-btn:hover {
+    border-color: #7dd3fc;
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.table-ui .staff-appointment-cancel-button {
+    border-color: #bae6fd;
+    background: #f0f9ff;
+    color: #0369a1;
+}
+
+.table-ui .staff-appointment-cancel-button:hover {
+    border-color: #7dd3fc;
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.table-ui .staff-appointment-cancel-button.danger {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #ef4444;
+}
+
+.table-ui .staff-appointment-cancel-button.danger:hover {
+    border-color: #fca5a5;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.table-ui .pediatrician-appointment-view-details i,
+.table-ui .staff-appointment-billing-button i,
+.table-ui .staff-appointment-edit-button i,
+.table-ui .staff-appointment-cancel-button i,
+.table-ui .medrec-view-btn i {
+    font-size: 13px;
+    line-height: 1;
+    color: inherit;
+    flex-shrink: 0;
+}
+
+.table-ui .pediatrician-appointment-view-details:focus-visible,
+.table-ui .staff-appointment-billing-button:focus-visible,
+.table-ui .staff-appointment-edit-button:focus-visible,
+.table-ui .staff-appointment-cancel-button:focus-visible,
+.table-ui .medrec-view-btn:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.24);
+    outline-offset: 2px;
+}
+
+.table-ui .usr-action-btn:disabled,
+.table-ui .usr-action-btn:disabled:hover {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.75;
+    transform: none;
+}
+
+.table-ui .billing-ledger-table tbody td:nth-child(2) {
+    min-width: 190px;
+    white-space: normal;
+}
+
+.table-ui .billing-ledger-table tbody td:last-child {
+    min-width: 170px;
+    white-space: normal;
+}
+
+.table-ui .billing-amount-cell {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.table-ui .billing-balance-cell {
+    font-weight: 700;
+}
+
+.table-ui .billing-invoice-number {
+    color: #0369a1;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+}
+
+.table-ui .billing-row-sub {
+    display: block;
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    white-space: nowrap;
+}
+
+.table-ui .billing-patient-name {
+    font-weight: 700 !important;
+    font-size: 12px !important;
+}
+
+.table-ui .staff-dashboard-table th {
+    padding: 12px 14px;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    border-right: none;
+}
+
+.table-ui .staff-dashboard-table td {
+    padding: 12px 14px;
+    border-right: none;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+}
+
+.table-ui .staff-dashboard-table td:last-child {
+    border-bottom: none;
+}
+
+.table-ui .staff-dashboard-table td strong,
+.table-ui .staff-dashboard-table td small {
+    display: block;
+    font-weight: 400;
+}
+
+.table-ui .staff-dashboard-table td strong {
+    color: #0f172a;
+    font-weight: 650;
+}
+
+.table-ui .staff-dashboard-table td small {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: var(--fs-micro);
+}
+
+.table-ui .staff-dashboard-time {
+    color: #0284c7;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-ui .pat-queue-table th,
+.table-ui .pat-queue-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    vertical-align: top;
+    transition: background 0.15s ease;
+}
+
+.table-ui .pat-queue-table thead th {
+    min-width: 220px;
+    background: #f8fafc;
+}
+
+.table-ui .pat-queue-table thead th:first-child {
+    min-width: 160px;
+}
+
+.table-ui .pat-queue-table th:last-child,
+.table-ui .pat-queue-table td:last-child {
+    border-right: none;
+}
+
+.table-ui .pat-queue-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.table-ui .pat-queue-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+.table-ui .pat-queue-table .pat-queue-status-heading {
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.table-ui .pat-queue-table .pat-queue-status-cell {
+    background: #ffffff;
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    box-shadow: 2px 0 4px rgba(15, 23, 42, 0.03);
+}
+
+.table-ui .pat-queue-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 20;
+}
+
+.table-ui .pat-queue-table .pat-queue-doctor-name,
+.table-ui .pat-queue-table .pat-queue-doctor-types {
+    display: block;
+}
+
+.table-ui .pat-queue-table .pat-queue-doctor-name {
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.table-ui .pat-queue-table .pat-queue-doctor-types {
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.table-ui .patients-id {
+    color: #0369a1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-ui .patients-name {
+    color: #0f172a;
+    font-size: var(--fs-small);
+    font-weight: 700;
+}
+
+.table-ui .patients-guardian-sub {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: var(--fs-tiny);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.table-ui .patients-contact,
+.table-ui .patients-address {
+    color: #374151;
+    font-size: var(--fs-caption);
+    white-space: nowrap;
+}
+
+.table-ui .patients-address {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-ui .invoice-table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.table-ui .invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.table-ui .invoice-table thead tr {
+    background-color: #f8fafc;
+}
+
+.table-ui .invoice-table th {
+    padding: 12px 18px;
+    text-align: center;
+    font-size: calc(12px * var(--fs-scale));
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+}
+
+.table-ui .invoice-table th:last-child {
+    border-right: none;
+}
+
+.table-ui .invoice-table td {
+    padding: 14px 18px;
+    color: #374151;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+}
+
+.table-ui .invoice-table td:last-child {
+    border-right: none;
+}
+
+.table-ui .invoice-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-ui .invoice-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+.table-ui .invoice-td-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+@media print {
+    body.pc-print-invoice .invoice-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+@media (max-width: 1024px) {
+    .table-ui thead th,
+    .table-ui tbody td,
+    .table-ui tbody th {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .table-ui #patientApptTable {
+        min-width: 1120px;
+    }
+
+    .table-ui .pat-queue-table {
+        min-width: 720px;
+    }
+
+    .table-ui .pat-queue-table thead th {
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .table-ui thead th,
+    .table-ui tbody td,
+    .table-ui tbody th {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .table-ui .pat-queue-table {
+        min-width: 640px;
+    }
+
+    .table-ui .pat-queue-table thead th {
+        min-width: 180px;
+        padding: 14px 12px;
+    }
+
+    .table-ui .pat-queue-table th,
+    .table-ui .pat-queue-table td {
+        padding: 14px 12px;
+    }
+}
+
+@media (max-width: 640px) {
+    .table-ui .pat-queue-table {
+        min-width: 560px;
+    }
+
+    .table-ui .pat-queue-table thead th {
+        min-width: 160px;
+        padding: 12px 10px;
+    }
+
+    .table-ui .pat-queue-table thead th:first-child {
+        min-width: 130px;
+    }
+
+    .table-ui .pat-queue-table th,
+    .table-ui .pat-queue-table td {
+        padding: 12px 10px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .table-ui .usr-table-responsive thead th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 6;
+        background: #f8fafc;
+        box-shadow: inset -1px 0 0 #e2e8f0, 8px 0 10px -8px rgba(15, 23, 42, 0.18);
+    }
+
+    .table-ui .usr-table-responsive tbody td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 5;
+        background: #ffffff;
+        box-shadow: inset -1px 0 0 #e2e8f0, 8px 0 10px -8px rgba(15, 23, 42, 0.18);
+    }
+
+    .table-ui .usr-table-responsive tbody tr:hover td:first-child {
+        background: #f8fafc;
+    }
+
+    .table-ui .usr-table-responsive tbody td[colspan] {
+        position: static;
+        box-shadow: none;
+    }
+
+    /* Action cells are the last column, so the primary button stays reachable while the middle of a
+       wide worklist is scrolled away. */
+    .table-ui .usr-table-responsive thead tr:first-child > th:last-child,
+    .table-ui .usr-table-responsive tbody tr > td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 6;
+        background: #f8fafc;
+        box-shadow: inset 1px 0 0 #e2e8f0, -8px 0 10px -8px rgba(15, 23, 42, 0.18);
+    }
+
+    .table-ui .usr-table-responsive tbody tr > td:last-child {
+        z-index: 5;
+        background: #ffffff;
+    }
+
+    .table-ui .usr-table-responsive tbody tr:hover > td:last-child {
+        background: #f8fafc;
+    }
+
+    .table-ui .usr-table-responsive tbody tr > td[colspan]:last-child {
+        position: static;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .table-ui thead th,
+    .table-ui tbody td,
+    .table-ui tbody th {
+        padding: 9px 8px;
+    }
+
+    .table-ui .pediatrician-appointment-table,
+    .table-ui #patientApptTable {
+        min-width: 940px;
+    }
+
+    .table-ui #patientsTable {
+        min-width: 860px;
+    }
+
+    .table-ui .medrec-table {
+        min-width: 980px;
+    }
+
+    .table-ui .billing-ledger-table {
+        min-width: 820px;
+    }
+}

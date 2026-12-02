@@ -1,0 +1,27 @@
+.patients-page .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.patients-page .stat-grid .card {
+    transition: box-shadow 0.2s ease;
+}
+
+.patients-page .stat-grid .card:hover {
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.07);
+}
+
+.patients-page .kui-ui .kpi-element {
+    border: none;
+    box-shadow: none;
+}
+
+.patients-page .kpi-element-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.patients-page .kpi-element:hover .kpi-element-number {
+    color: #0284c7;
+}

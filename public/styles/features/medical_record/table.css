@@ -1,0 +1,389 @@
+.medrec-page {
+    min-width: 0;
+}
+
+.medrec-filters {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.medrec-filters > .pat-appt-search-row,
+.medrec-filters > .pat-appt-filter-row,
+.medrec-filters > .pat-appt-count-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.medrec-filters .usr-search-box {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+}
+
+.medrec-filters .usr-search-input {
+    height: 42px;
+    font-size: var(--fs-small);
+    border-radius: 8px;
+}
+
+.medrec-filters .usr-select-filter {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 150px;
+    height: 42px;
+    font-size: var(--fs-small);
+    border-radius: 8px;
+}
+
+.medrec-filter-controls {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.medrec-filter-controls .usr-select-filter {
+    flex: 1 1 0;
+    min-width: 150px;
+    max-width: 220px;
+    height: 42px;
+}
+
+.medrec-filter-reset {
+    flex: 0 0 auto;
+    color: #475569;
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.medrec-filter-reset:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.medrec-filter-reset[hidden] {
+    display: none !important;
+}
+
+.medrec-result-count {
+    margin: 0;
+    color: #64748b;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+}
+
+.medrec-patient-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.medrec-avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e0f2fe;
+    border: 2px solid #bae6fd;
+}
+
+.medrec-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.medrec-avatar-initials {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0284c7;
+    font-weight: 700;
+    font-size: var(--fs-small);
+}
+
+.medrec-sex-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: #0284c7;
+}
+
+.medrec-sex-dot.is-female {
+    background: #ec4899;
+}
+
+.medrec-patient-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.medrec-patient-name {
+    display: block;
+    font-weight: 700;
+    color: #0f172a;
+    font-size: var(--fs-small);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+}
+
+.medrec-patient-sub {
+    font-size: var(--fs-tiny);
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+.medrec-patient-id {
+    display: block;
+    color: #0369a1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    margin-bottom: 1px;
+}
+
+.medrec-cell-sub {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: var(--fs-tiny);
+    line-height: 1.4;
+}
+
+.medrec-visit-count {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: var(--fs-caption);
+}
+
+.medrec-visit-date {
+    color: #334155;
+    font-size: var(--fs-caption);
+    white-space: nowrap;
+}
+
+.medrec-vitals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+    min-width: 130px;
+}
+
+.medrec-vital-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.medrec-vital-label {
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+}
+
+.medrec-vital-value {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.medrec-vital-empty {
+    color: #cbd5e1;
+    font-size: var(--fs-caption);
+    font-style: italic;
+}
+
+.medrec-encounter-stage {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: var(--fs-tiny);
+    font-weight: 600;
+    background: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    white-space: nowrap;
+    margin-bottom: 4px;
+}
+
+.medrec-encounter-assessment {
+    font-size: var(--fs-tiny);
+    color: #475569;
+    max-width: 200px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.4;
+}
+
+.medrec-encounter-empty {
+    color: #94a3b8;
+    font-size: var(--fs-caption);
+    font-style: italic;
+}
+
+.medrec-rx-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    white-space: nowrap;
+}
+
+.medrec-rx-pill.is-zero {
+    background: #f8fafc;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+}
+
+.medrec-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    background: #f0f9ff;
+    color: #0369a1;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    outline: none;
+}
+
+.medrec-view-btn:hover {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #0284c7;
+    transform: translateY(-1px);
+}
+
+@keyframes medrec-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.medrec-loading-spin {
+    display: inline-block;
+    animation: medrec-spin 1s linear infinite;
+    font-size: 28px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body.pc-print-medrec * {
+        visibility: hidden !important;
+    }
+
+    body.pc-print-medrec #patientRecordDrawer,
+    body.pc-print-medrec #patientRecordDrawer * {
+        visibility: visible !important;
+    }
+
+    body.pc-print-medrec #patientRecordDrawer-overlay,
+    body.pc-print-medrec #patientRecordDrawer > .pc-drawer-header,
+    body.pc-print-medrec #patientRecordDrawer .medrec-drawer-footer {
+        display: none !important;
+    }
+
+    body.pc-print-medrec #patientRecordDrawer {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        transform: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+    }
+
+    body.pc-print-medrec #patientRecordDrawer > .pc-drawer-content,
+    body.pc-print-medrec #patientRecordDrawer .medrec-drawer-body {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+    }
+
+    body.pc-print-medrec #patientRecordDrawer .medrec-drawer-body {
+        flex: none !important;
+    }
+
+    body.pc-print-medrec #patientRecordDrawer .bk-section,
+    body.pc-print-medrec #patientRecordDrawer tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+#medrecTable tbody td .medrec-patient-name {
+    font-weight: 700 !important;
+}
+
+#medrecTable tbody td span.medrec-visit-date {
+    font-weight: 700 !important;
+}

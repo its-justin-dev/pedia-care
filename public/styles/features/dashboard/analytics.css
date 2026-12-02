@@ -1,0 +1,65 @@
+
+.pediatrician-dashboard-analytics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+.admin-dashboard-analytics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.admin-dashboard-analytics .sq-chart-card {
+    min-width: 0;
+}
+@media (max-width: 1100px) {
+    .admin-dashboard-analytics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.pediatrician-dashboard-chart-body {
+    padding: 16px;
+    min-height: 330px;
+}
+.pediatrician-dashboard-empty-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    color: #64748b;
+    gap: 8px;
+    font-size: var(--fs-small);
+}
+.pediatrician-dashboard-empty-chart i {
+    font-size: var(--fs-h2);
+    color: #cbd5e1;
+}
+.pediatrician-dashboard-chart-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    color: #dc2626;
+    font-size: var(--fs-small);
+    font-weight: 500;
+}
+.staff-dashboard-analytics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+.staff-dashboard-analytics .sq-chart-card {
+    min-width: 0;
+}
+.staff-dashboard-analytics .sq-card-header h3 .bi {
+    margin-right: 7px;
+    color: #0284c7;
+}
+@media (max-width: 1100px) {
+    .staff-dashboard-analytics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

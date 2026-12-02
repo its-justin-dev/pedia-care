@@ -1,0 +1,333 @@
+.pc-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 1990;
+}
+
+.pc-drawer-overlay.open { opacity: 1; visibility: visible; }
+
+:root {
+    --pc-drawer-w: 75%;
+}
+
+@media (max-width: 1023.98px) {
+    :root {
+        --pc-drawer-w: 100%;
+    }
+}
+
+.pc-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+    background: #ffffff;
+    box-shadow: -12px 0 40px rgba(15, 23, 42, 0.2);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    width: var(--pc-drawer-w) !important;
+    max-width: var(--pc-drawer-w) !important;
+}
+
+.pc-drawer.open { transform: translateX(0); }
+
+.pc-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 72px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+.pc-drawer-title {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pc-drawer-title i { color: #0284c7; }
+
+.pc-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    font-size: var(--fs-h3);
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    width: var(--tap-min, 44px);
+    height: var(--tap-min, 44px);
+    border-radius: 8px;
+    flex: 0 0 var(--tap-min, 44px);
+    transform: none;
+}
+
+.pc-drawer-close:hover { background: #f1f5f9; color: #0f172a; }
+
+.pc-drawer-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pc-drawer-content.bk-body {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+.pc-drawer-content > .bk-body {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+.pc-drawer-content.bk-body > .bk-body {
+    flex: 0 0 auto;
+    overflow: visible;
+}
+
+.pc-drawer-content > .medrec-drawer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+.medrec-drawer-body > .bk-body {
+    flex: 0 0 auto;
+    overflow: visible;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body) {
+    scrollbar-color: #94a3b8 transparent;
+    scrollbar-width: thin;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body)::-webkit-scrollbar {
+    width: 8px;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body)::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body)::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+}
+
+.pc-drawer-content > .bk-body > form {
+    padding: 20px 24px 16px;
+}
+
+body.pc-drawer-lock { overflow: hidden; }
+
+.invoice-drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 72px;
+    padding: 14px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+.invoice-drawer-footer .invoice-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.invoice-drawer-footer .invoice-actions button {
+    flex-shrink: 0;
+}
+
+.invoice-drawer-footer > button:not(.usr-btn-primary) {
+    margin-left: 0;
+    flex-shrink: 0;
+}
+
+.pc-drawer .profile-drawer-footer,
+.pc-drawer .medrec-drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 72px;
+    padding: 14px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+.pc-drawer .profile-drawer-footer > span {
+    margin-right: auto;
+}
+
+.pc-drawer > .pc-drawer-header {
+    min-height: 72px;
+    padding: 14px 20px;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+.pc-drawer > .pc-drawer-header .pc-drawer-close {
+    width: var(--tap-min, 44px);
+    height: var(--tap-min, 44px);
+    flex: 0 0 var(--tap-min, 44px);
+    transform: none;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body, .medrec-drawer-body) {
+    scrollbar-color: #94a3b8 transparent;
+    scrollbar-width: thin;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body, .medrec-drawer-body)::-webkit-scrollbar {
+    width: 8px;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body, .medrec-drawer-body)::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pc-drawer :is(.pc-drawer-content, .bk-body, .profile-drawer-body, .medrec-drawer-body)::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+}
+
+.pc-drawer :is(.pc-drawer-footer, .invoice-drawer-footer, .bk-footer, .profile-drawer-footer, .medrec-drawer-footer) {
+    min-height: 72px;
+    padding: 14px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+    .pc-drawer-header,
+    .pc-drawer > .pc-drawer-header,
+    .pc-drawer .invoice-drawer-footer,
+    .pc-drawer .profile-drawer-footer,
+    .pc-drawer .medrec-drawer-footer,
+    .pc-drawer .pc-drawer-footer,
+    .pc-drawer .bk-footer {
+        padding-left: max(14px, env(safe-area-inset-left, 0px));
+        padding-right: max(14px, env(safe-area-inset-right, 0px));
+    }
+
+    .pc-drawer-header,
+    .pc-drawer > .pc-drawer-header {
+        padding-top: calc(12px + env(safe-area-inset-top, 0px));
+        padding-bottom: 12px;
+        min-height: 62px;
+    }
+
+    .pc-drawer .invoice-drawer-footer,
+    .pc-drawer .profile-drawer-footer,
+    .pc-drawer .medrec-drawer-footer,
+    .pc-drawer .pc-drawer-footer,
+    .pc-drawer .bk-footer {
+        padding-top: 12px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        min-height: 62px;
+    }
+
+    .pc-drawer-content > .bk-body > form {
+        padding: 16px 14px 12px;
+    }
+
+    .pc-drawer .invoice-drawer-footer,
+    .pc-drawer .profile-drawer-footer,
+    .pc-drawer .medrec-drawer-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pc-drawer .invoice-drawer-footer > button,
+    .pc-drawer .profile-drawer-footer > button,
+    .pc-drawer .medrec-drawer-footer > button,
+    .pc-drawer .invoice-drawer-footer .invoice-actions,
+    .pc-drawer .profile-drawer-footer .invoice-actions,
+    .pc-drawer .medrec-drawer-footer .invoice-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pc-drawer .invoice-drawer-footer .invoice-actions > button,
+    .pc-drawer .profile-drawer-footer .invoice-actions > button,
+    .pc-drawer .medrec-drawer-footer .invoice-actions > button {
+        flex: 1 1 0;
+    }
+
+    .pc-drawer .invoice-drawer-footer > span,
+    .pc-drawer .profile-drawer-footer > span,
+    .pc-drawer .medrec-drawer-footer > span {
+        margin-right: 0;
+        text-align: center;
+    }
+}
+
+@media (hover: none), (max-width: 1023.98px) {
+    .pc-drawer-close {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        font-size: 18px;
+    }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+    .pc-drawer-header,
+    .pc-drawer > .pc-drawer-header,
+    .pc-drawer :is(.pc-drawer-footer, .invoice-drawer-footer, .bk-footer, .profile-drawer-footer, .medrec-drawer-footer) {
+        min-height: 54px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}

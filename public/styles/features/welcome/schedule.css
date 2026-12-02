@@ -1,0 +1,214 @@
+.schedule-section {
+    padding: 64px 0;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.sq-sched-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.sq-sched-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.07);
+    border-color: #bae6fd;
+}
+
+.sq-sched-card.highlight {
+    border-color: #bae6fd;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+}
+
+.sq-sched-card.closed-card {
+    background: #ffffff;
+    border-color: #fee2e2;
+}
+
+.sq-sched-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sq-sched-day {
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.sq-sched-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: calc(12px * var(--fs-scale));
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.sq-sched-badge.red-badge {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+}
+
+.sq-sched-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.sq-time-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.sq-time-display i {
+    color: #0284c7;
+    font-size: var(--fs-body);
+    flex-shrink: 0;
+}
+
+.sq-time-display.closed-time i {
+    color: #dc2626;
+}
+
+.sq-time-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.sq-time-label {
+    font-size: calc(12px * var(--fs-scale));
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.sq-time-value {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.sq-time-value.text-danger {
+    color: #dc2626;
+}
+
+.sq-sched-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 0 0 20px 0;
+    flex-grow: 1;
+}
+
+.sq-sched-features li {
+    font-size: var(--fs-caption);
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sq-sched-features li i {
+    color: #0284c7;
+    font-size: var(--fs-small);
+}
+
+.sq-sched-features li.text-muted i {
+    color: #94a3b8;
+}
+
+.sq-sched-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.sq-sched-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 16px;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.sq-sched-btn.btn-sky {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.sq-sched-btn.btn-sky:hover {
+    background: #0369a1;
+}
+
+.sq-sched-btn.btn-outline-sky {
+    background: #ffffff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+}
+
+.sq-sched-btn.btn-outline-sky:hover {
+    background: #f0f9ff;
+    border-color: #0284c7;
+}
+
+.sq-sched-btn.btn-disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    border: 1px solid #e2e8f0;
+    cursor: not-allowed;
+}
+
+@media (max-width: 992px) {
+    .schedule-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .schedule-section {
+        padding: 44px 0;
+    }
+    .schedule-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}

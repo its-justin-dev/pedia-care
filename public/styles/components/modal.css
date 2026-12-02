@@ -1,0 +1,252 @@
+
+/* One offset owns both halves of the motion so no dialog in the app can drift into a different
+   animation: it enters from above the centre and leaves back out through the top. Anything that
+   mounts a dialog, including a native <dialog>, reads these instead of restating them. */
+:root {
+    --pc-modal-shift: -40px;
+    --pc-modal-motion: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pc-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 99990 !important;
+}
+
+.pc-modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pc-modal-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px;
+    z-index: 99995 !important;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+
+.pc-modal-container.open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+.pc-modal-container.is-closing {
+    opacity: 0 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+}
+
+.pc-modal {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: auto !important;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    width: 100%;
+    overflow: hidden;
+    transform: translateY(var(--pc-modal-shift));
+    opacity: 0;
+    transition: transform var(--pc-modal-motion), opacity var(--pc-modal-motion);
+    box-sizing: border-box;
+}
+
+.pc-modal-container.open .pc-modal {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+}
+
+/* Closing keeps `open` on the container so the subtree stays painted, which means the resting
+   transform above is still winning unless the closing state re-owns it. Without this the dialog
+   fades in place instead of lifting back out through the top. */
+.pc-modal-container.is-closing .pc-modal {
+    transform: translateY(var(--pc-modal-shift)) !important;
+}
+
+/* A restored dialog must appear on the frame it is re-attached, so the entry animation is skipped. */
+.pc-modal-overlay.pc-modal-instant,
+.pc-modal-container.pc-modal-instant,
+.pc-modal-container.pc-modal-instant .pc-modal {
+    transition: none !important;
+}
+
+.pc-modal.pc-modal-sm { max-width: 440px; }
+.pc-modal.pc-modal-md { max-width: 620px; }
+.pc-modal.pc-modal-lg { max-width: 860px; }
+.pc-modal.pc-modal-xl { max-width: 1100px; }
+
+.pc-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 72px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.pc-modal-title {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--fs-body, 15px);
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pc-modal-title i {
+    color: #0284c7;
+    font-size: 1.15em;
+}
+
+/* Shares the drawer close button's token so the two dialog chrome controls are the same target,
+   at every width rather than only on touch. The 72px header above leaves exactly 44px of content
+   height, so this cannot push the header taller. */
+.pc-modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    width: var(--tap-min, 44px);
+    height: var(--tap-min, 44px);
+    border-radius: 8px;
+    flex: 0 0 var(--tap-min, 44px);
+    transform: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pc-modal-close:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.pc-modal-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-color: #94a3b8 transparent;
+    scrollbar-width: thin;
+}
+
+.pc-modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.pc-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pc-modal-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+}
+
+.pc-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex: 0 0 auto;
+}
+
+body.pc-modal-lock {
+    overflow: hidden;
+}
+
+@media (max-width: 640px) {
+    /* Travelled on the root so every dialog shape, including a native <dialog> that reads the same
+       token, shortens its drop together. */
+    :root {
+        --pc-modal-shift: -24px;
+    }
+
+    .pc-modal-container {
+        align-items: flex-end !important;
+        padding: 12px;
+        padding-left: max(12px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        padding-top: max(12px, env(safe-area-inset-top, 0px));
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .pc-modal,
+    .pc-modal.pc-modal-sm,
+    .pc-modal.pc-modal-md,
+    .pc-modal.pc-modal-lg,
+    .pc-modal.pc-modal-xl {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 24px);
+        border-radius: 16px;
+    }
+
+    .pc-modal-header {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    .pc-modal-footer {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pc-modal-content {
+        padding: 18px 16px;
+    }
+
+    .pc-modal-footer > .usr-btn-primary,
+    .pc-modal-footer > .usr-btn-secondary,
+    .pc-modal-footer > .usr-btn-danger,
+    .pc-modal-footer > button {
+        flex: 1 1 0;
+        min-height: 44px;
+    }
+}

@@ -1,0 +1,952 @@
+.pat-banner-card {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+    border: 1px solid #7dd3fc;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    margin-top: -10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.08);
+}
+.pat-banner-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.pat-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+.pat-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 280px;
+}
+.pat-banner-avatar-col {
+    position: relative;
+    flex-shrink: 0;
+}
+.pat-banner-avatar-img {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #bae6fd;
+}
+.pat-banner-avatar-placeholder {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    border: 2px solid #bae6fd;
+}
+.pat-avatar-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-tiny);
+    border: 2px solid #ffffff;
+}
+.pat-banner-record {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.pat-banner-record-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-badge);
+    color: #0369a1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.pat-banner-title {
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin: 0;
+}
+.pat-banner-welcome {
+    font-size: var(--fs-caption);
+    color: #475569;
+    margin: 0;
+}
+.pat-banner-profile-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 4px;
+}
+.pat-banner-profile-tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #bae6fd;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: var(--fs-badge);
+    color: #0369a1;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+.pat-banner-profile-tags span i {
+    font-size: 11px;
+}
+.pat-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.pat-banner-date-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: #0369a1;
+}
+.pat-banner-btn-visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    transition: all 0.2s ease;
+}
+.pat-banner-btn-visit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+}
+
+.pediatrician-dashboard-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "identity actions"
+        "details details";
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 12px;
+    margin-bottom: 22px;
+    padding: 24px 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+    color: #0f172a;
+    overflow: hidden;
+}
+
+.pediatrician-dashboard-banner-main {
+    grid-area: identity;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.pediatrician-dashboard-banner-avatar {
+    position: relative;
+    display: grid;
+    width: 126px;
+    height: 126px;
+    flex: 0 0 126px;
+    place-items: center;
+    border: 2px solid #bae6fd;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0284c7;
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pediatrician-dashboard-banner-avatar > i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #10b981;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.pediatrician-dashboard-banner-avatar > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.pediatrician-dashboard-banner-copy {
+    min-width: 0;
+}
+
+.pediatrician-dashboard-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-badge);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pediatrician-dashboard-banner-copy h2 {
+    margin: 0 0 4px;
+    font-size: clamp(20px, 2.2vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+}
+
+.pediatrician-dashboard-banner-copy p {
+    margin: 0;
+    color: #475569;
+    font-size: var(--fs-small);
+}
+
+.pediatrician-dashboard-banner-side {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    justify-self: end;
+}
+
+.pediatrician-dashboard-banner-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.78);
+    color: #0369a1;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+}
+
+.pediatrician-dashboard-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.pediatrician-dashboard-banner-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+}
+
+.pediatrician-dashboard-banner-meta {
+    grid-area: details;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid rgba(186, 230, 253, 0.75);
+}
+
+.pediatrician-dashboard-banner-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid #bae6fd;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #0369a1;
+    font-size: var(--fs-badge);
+    font-weight: 700;
+}
+
+.staff-banner-card {
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.staff-banner-card:hover {
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.staff-banner-left {
+    gap: 22px;
+}
+
+.staff-avatar-wrap {
+    position: relative;
+    width: 111px;
+    height: 111px;
+    flex-shrink: 0;
+}
+
+.staff-banner-avatar-img,
+.staff-banner-avatar-placeholder {
+    width: 111px;
+    height: 111px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify_content: center;
+    border: 2px solid #bae6fd;
+}
+
+.staff-banner-avatar-img {
+    object-fit: cover;
+    background: #ffffff;
+}
+
+.staff-banner-avatar-placeholder {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.staff-banner-record {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.staff-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-badge);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.staff-banner-title {
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.staff-banner-welcome {
+    margin: 5px 0 0;
+    color: #475569;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+}
+
+.staff-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.staff-banner-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: #475569;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.staff-banner-date i {
+    color: #64748b;
+    font-size: var(--fs-small);
+}
+
+.staff-banner-btn-primary {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: var(--fs-small);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.staff-banner-btn-primary:hover {
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+    transform: translateY(-1px);
+}
+
+.staff-banner-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: var(--fs-small);
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.staff-banner-btn-secondary:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+    transform: translateY(-1px);
+}
+
+.staff-banner-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.staff-tag-id,
+.staff-tag-code,
+.staff-tag-title,
+.staff-tag-dept,
+.staff-tag-employment {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 4px 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #475569;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+}
+
+.staff-tag-id {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.staff-tag-code {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-weight: 700;
+}
+
+.staff-tag-title {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    font-weight: 700;
+}
+
+.staff-tag-dept {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-weight: 700;
+}
+
+.staff-tag-dept i {
+    color: #64748b;
+}
+
+.staff-tag-employment {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-weight: 700;
+}
+
+.staff-banner-tags i {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.staff-dashboard-photo-form {
+    margin: 0;
+}
+
+.staff-dashboard-photo-edit {
+    position: absolute;
+    z-index: 2;
+    top: 3px;
+    left: 3px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #0369a1;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.staff-dashboard-photo-edit:hover {
+    background: #075985;
+}
+
+.staff-dashboard-photo-edit:focus-visible {
+    outline: 3px solid #7dd3fc;
+    outline-offset: 2px;
+}
+
+.staff-dashboard-photo-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .staff-banner-card .pat-banner-inner {
+        padding: 20px 20px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "patient"
+            "details"
+            "actions";
+        gap: 16px;
+    }
+    .staff-banner-actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+    }
+    .staff-banner-actions > .staff-banner-date,
+    .staff-banner-actions > .staff-banner-btn-primary,
+    .staff-banner-actions > .staff-banner-btn-secondary {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 540px) {
+    .staff-banner-card .pat-banner-inner {
+        padding: 16px 14px;
+    }
+    .staff-banner-left {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 14px !important;
+    }
+    .staff-banner-title {
+        font-size: var(--fs-h4);
+    }
+    .staff-banner-tags {
+        gap: 6px;
+    }
+    .staff-banner-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .staff-banner-actions > .staff-banner-date,
+    .staff-banner-actions > .staff-banner-btn-primary,
+    .staff-banner-actions > .staff-banner-btn-secondary {
+        width: 100%;
+        height: 46px;
+        min-height: 46px;
+        box-sizing: border-box;
+    }
+    .staff-avatar-wrap,
+    .staff-banner-avatar-img,
+    .staff-banner-avatar-placeholder {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+@media (max-width: 420px) {
+    .staff-avatar-wrap,
+    .staff-banner-avatar-img,
+    .staff-banner-avatar-placeholder {
+        width: 64px;
+        height: 64px;
+    }
+    .staff-banner-btn-primary,
+    .staff-banner-btn-secondary {
+        padding: 0 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .staff-banner-card,
+    .staff-banner-card *,
+    .staff-banner-card *::before,
+    .staff-banner-card *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.admin-banner-card {
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.admin-banner-card:hover {
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.admin-banner-left {
+    gap: 22px;
+}
+
+.admin-avatar-wrap {
+    position: relative;
+    width: 111px;
+    height: 111px;
+    flex-shrink: 0;
+}
+
+.admin-banner-avatar-placeholder {
+    width: 111px;
+    height: 111px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify_content: center;
+    border: 2px solid #bae6fd;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.admin-banner-record {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-badge);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.admin-banner-title {
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-banner-welcome {
+    margin: 5px 0 0;
+    color: #475569;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+}
+
+.admin-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.admin-banner-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: #475569;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.admin-banner-date i {
+    color: #64748b;
+    font-size: var(--fs-small);
+}
+
+.admin-banner-btn-primary {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: var(--fs-small);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.admin-banner-btn-primary:hover {
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+    transform: translateY(-1px);
+}
+
+.admin-banner-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: var(--fs-small);
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.admin-banner-btn-secondary:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+    transform: translateY(-1px);
+}
+
+.admin-banner-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.admin-tag-id,
+.admin-tag-code,
+.admin-tag-email,
+.admin-tag-contact,
+.admin-tag-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 4px 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #475569;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+}
+
+.admin-tag-id {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.admin-tag-code {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-weight: 700;
+}
+
+.admin-tag-email {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    font-weight: 700;
+}
+
+.admin-tag-contact {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-weight: 700;
+}
+
+.admin-tag-contact i {
+    color: #64748b;
+}
+
+.admin-tag-status {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-weight: 700;
+}
+
+.admin-banner-tags i {
+    color: #64748b;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .admin-banner-card .pat-banner-inner {
+        padding: 20px 20px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "patient"
+            "details"
+            "actions";
+        gap: 16px;
+    }
+    .admin-banner-actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+    }
+    .admin-banner-actions > .admin-banner-date,
+    .admin-banner-actions > .admin-banner-btn-primary,
+    .admin-banner-actions > .admin-banner-btn-secondary {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 540px) {
+    .admin-banner-card .pat-banner-inner {
+        padding: 16px 14px;
+    }
+    .admin-banner-left {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 14px !important;
+    }
+    .admin-banner-title {
+        font-size: var(--fs-h4);
+    }
+    .admin-banner-tags {
+        gap: 6px;
+    }
+    .admin-banner-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .admin-banner-actions > .admin-banner-date,
+    .admin-banner-actions > .admin-banner-btn-primary,
+    .admin-banner-actions > .admin-banner-btn-secondary {
+        width: 100%;
+        height: 46px;
+        min-height: 46px;
+        box-sizing: border-box;
+    }
+    .admin-avatar-wrap,
+    .admin-banner-avatar-placeholder {
+        width: 108px;
+        height: 108px;
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-avatar-wrap,
+    .admin-banner-avatar-placeholder {
+        width: 96px;
+        height: 96px;
+    }
+    .admin-banner-btn-primary,
+    .admin-banner-btn-secondary {
+        padding: 0 12px;
+    }
+}
